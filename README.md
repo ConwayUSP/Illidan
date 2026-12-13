@@ -1,44 +1,48 @@
 # Illidan
 
-O objetivo deste projeto é construir um material teórico, didático e com exemplos de código que abordem Processos Markovianos de Decisão (PMD ou MDPs) em ambientes interativos gráficos, como jogos/simulações.
+O objetivo deste projeto é construir um material teórico, didático e com exemplos de código que abordem **Processos Markovianos de Decisão (PMD ou MDPs)**, **Programação Dinâmica** e **Deep Q-Networks (DQN)** aplicados a ambientes interativos e jogos.
 
 ## Ementa
 
 A ementa a respeito deste projeto contém as seguintes seções:
 
-1. Resumo acerca de pré-requisitos em Probabilidade e Estatística;
+1. Revisão dos pré-requisitos matemáticos em Probabilidade, Álgebra Linear e Cálculo Multivariável;
 
-2. Resumo acerca das ferramentas utilizadas;
+2. Resumo acerca das ferramentas e bibliotecas utilizadas;
 
-3. Principais pontos a respeito de formalismos de Processos Markovianos de Decisão e Aprendizado por Reforço;
+3. Formalismos de Processos Markovianos de Decisão (MDPs), Jogos Estocásticos (*Markov Games*) e Equações de Bellman;
 
-4. Implementações básicas de algoritmos fundamentais de programação dinâmica;
+4. Implementações básicas de algoritmos fundamentais de Programação Dinâmica (*Policy Iteration*, *Value Iteration*) e Aprendizado Tabular (TD, SARSA e Q-Learning);
 
-5. API entre C++ e Python, criando wrappers;
+5. Aproximação de funções, Tríade Mortal e fundamentos de **Deep Q-Networks (DQN)** (*Experience Replay* e *Target Network*);
 
-6. Aplicabilidade em jogos e simulações.
+6. API entre C++ e Python, criando *wrappers* com Cython, e aplicabilidade em jogos e simulações.
 
 ## APIs e Tecnologias
 
-### [Gymnasium](https://gymnasium.farama.org/): "An API standard for reinforcement learning with a diverse collection of reference environments."
+### [NumPy](https://numpy.org/): "The fundamental package for scientific computing with Python."
 
-### [Matplotlib](https://matplotlib.org/): "Matplotlib is a comprehensive library for creating static, animated, and interactive visualizations in Python."
+### [PyTorch](https://pytorch.org/): "Tensors and Dynamic neural networks in Python with strong GPU acceleration."
 
 ### [Cython](https://cython.org/): "Cython is an optimising static compiler for both the Python programming language and the extended Cython programming language (based on Pyrex). It makes writing C extensions for Python as easy as Python itself."
-
-### [Eigen](https://libeigen.gitlab.io/): "Eigen is a C++ template library for linear algebra: matrices, vectors, numerical solvers, and related algorithms."
 
 ### [Random](https://cplusplus.com/reference/random/?kw=random): "This header introduces random number generation facilities."
 
 ## Bibliografia
 
-A base teórica a respeito de MDPs terá como principal referência:
+A base teórica a respeito de MDPs e Aprendizado por Reforço terá como principal referência:
 
 ### _Reinforcement Learning, An Introduction. Second Edition - Sutton & Barto_
 
-Revisões para Probabilidade e Estatística:
+Fundamentação de Deep Q-Networks (DQN):
+
+### _MNIH, V. et al. Human-level control through deep reinforcement learning. Nature, v. 518, n. 7540, p. 529–533, 2015._
+
+Revisões para Probabilidade, Estatística e Deep Learning:
 
 ### _DEGROOT, M.H., SCHERVISH, M.J. Probability and Statistics, Addison Wesley, 4th edition (2011)._
+
+### _GOODFELLOW, I., BENGIO, Y., COURVILLE, A. Deep Learning. MIT Press, 2016._
 
 Estudos a respeito da modularização e interface C++/Python:
 
