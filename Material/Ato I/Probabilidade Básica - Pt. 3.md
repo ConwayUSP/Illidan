@@ -106,7 +106,7 @@ $$f(x;k,p) = \begin{cases}
 
 **Exemplo de distribuição Binomial Negativa**
 
-Suponha que um pesquisador quer convocar cinco pessoas para testarem um produto. Seja $p = P(\text{uma pessoa selecionada aleatoriamente concorda em participar})$. Se $p=0,2$, a probabilidade de 15 pessoas ($x=15$) serem solicitadas antes de serem encontradas cinco ($k=5$) que concordem em participar é dada por:
+Suponha que um pesquisador quer convocar cinco pessoas para testarem um produto. Seja $p = P$(uma pessoa selecionada aleatoriamente concorda em participar). Se $p=0,2$, a probabilidade de 15 pessoas ($x=15$) serem solicitadas antes de serem encontradas cinco ($k=5$) que concordem em participar é dada por:
 
 $$f(15;5,0,2) =
 \binom{14}{4}(0,8)^{10}(0,2)^5 = 0,034$$
