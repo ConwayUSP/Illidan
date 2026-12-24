@@ -48,9 +48,17 @@ $$f(x;n,p) = \begin{cases}
 0 & \text{caso contrário} 
 \end{cases}$$
 
+Imagine que repetimos um ensaio de Bernoulli $n$ vezes, e que são independentes entre si. Uma amostra particular será constituída de sucessos (com probabilidade de ocorrência $p$) e de fracassos (com probabilidade de ocorrência $1-p$). Como estamos interessados apenas no número total de sucessos, e não na ordem em que ocorrem, então fazemos uma combinação para englobar cada uma das sequências de $x$ sucessos e $n-x$ fracassos possíveis.
 
+**Exemplo de distribuição Binomial:**
 
-<img src="assets/Distribuicao_Binomial.png">
+Considere que uma moeda é lançada três vezes ($n=3$), sendo definida a variável aleatória $X$ = número de caras, e que sabemos que a moeda é honesta ($P(S)=p=0,5$). Como cada lançamento consiste em um experimento de Bernoulli, e o resultado de cada um não influencia os demais, então temos que $X$ possui a seguinte distribuição Binomial:
+
+$$f(x;3,0,5) = \binom{3}{x}(0,5)^x(0,5)^{3-x}$$
+
+A imagem a seguir ilustra as diferentes combinações possíveis de sucessos e fracassos para um experimento com 3 repetições (considere $q=1-p$), e a probabilidade de ocorrência de cada um dos resultados.
+
+<img src="assets/Distribuicao_Binomial.png" width=700>
 
 ## 4. Distribuição Hipergeométrica
 Considere $A$ elementos de um tipo e $B$ elementos de um segundo tipo, então $x$ é a quantidade de elementos dentre os $A$ elementos, quando realizados $n$ sorteios sem reposição nos $A+B$ elementos. A função de probabilidade com parâmetros $A$, $B$ e $n$ (para $A+B \ge n$) é:
@@ -61,6 +69,13 @@ $$f(x;A,B,n) = \begin{cases}
 \end{cases}$$
 
 **Nota:** A distribuição binomial é o limite da distribuição hipergeométrica quando $A \rightarrow \infty$, $B \rightarrow \infty$ e $\frac{A}{A+B} \rightarrow p$.
+
+**Exemplo de distribuição Hipergeométrica**
+
+Suponha que em um lote de $N=100$ peças, $A=10$ sejam defeituosas. Escolhendo $n=5$ peças sem reposição, a probabilidade de não se obter peças defeituosas é dada por:
+
+$$f(x;A,B,n) =
+\frac{\binom{10}{0}\binom{90}{5}}{\binom{100}{5}} \approx 0,584$$
 
 ## 5. Distribuição Geométrica
 $x$ é a quantidade de tentativas até obter um sucesso, sendo que a chance de obter sucesso em uma tentativa é $p$. A função de probabilidade com parâmetro $p$ é:
@@ -73,6 +88,11 @@ $$f(x;p) = \begin{cases}
 *Propriedade de Falta de Memória:* Deixe $X$ ter a distribuição geométrica com parâmetro $p$ e seja $k \ge 0$. Então para todo inteiro $t \ge 0$:
 $$Pr(X=N+t \mid X>N) = Pr(X=t)$$
 
+**Exemplo de distribuição Geométrica**
+
+
+
+
 ## 6. Distribuição Binomial Negativa
 $x$ é a quantidade de tentativas até obter $k$ sucessos, sendo que a chance de obter sucesso em uma tentativa é $p$. A função de probabilidade com parâmetros $p$ e $k$ é:
 
@@ -80,6 +100,12 @@ $$f(x;k,p) = \begin{cases}
 \binom{x-1}{k-1}(1-p)^{x-k}p^k & \text{se } x \in \{k,k+1,...\} \\\\ 
 0 & \text{caso contrário} 
 \end{cases}$$
+
+**Exemplo de distribuição Binomial Negativa**
+
+Suponha que um pesquisador quer convocar cinco pessoas para testarem um produto. Seja $p = P$(uma pessoa selecionada aleatoriamente concorda em participar). Se $p=0,2$, qual é a probabilidade de 15 pessoas serem solicitadas antes de serem encontradas cinco que concordem em participar?
+
+
 
 ## 7. Distribuição de Poisson
 $x$ é a quantidade de ocorrências em um intervalo de tempo. $\lambda$ é a esperança (média) de eventos nesse intervalo. A função de probabilidade com parâmetro $\lambda$ é:
@@ -93,6 +119,12 @@ $$f(x;\lambda) = \begin{cases}
 * Em um processo de Poisson, o número de chegadas em toda coleção de intervalos de tempo disjuntos são independentes.
 * Considere $N$ variáveis aleatórias $X_i$ que seguem a distribuição de Poisson com respectivo parâmetro $\lambda_i$, então a variável aleatória $Y = \sum_{i=1}^N X_i$ também é uma distribuição de Poisson com $\lambda = \sum_{i=1}^N \lambda_i$.
 * A distribuição de Poisson é o limite da distribuição binomial quando $n \rightarrow \infty$ e $pn \rightarrow \lambda$.
+
+**Exemplo de distribuição de Poisson**
+
+Um telefone recebe, em média, cinco chamadas por minuto ($\lambda = 5$). Seja a variável aleatória de Poisson $X$ = número de chamadas recebidas por minuto, a probabilidade de que o telefone não receba chamadas durante um intervalo de um minuto é dado por:
+
+$$f(x;5) = \frac{e^{-5}5^0}{0!} = e^{-5} = 0,0067 $$
 
 ---
 
