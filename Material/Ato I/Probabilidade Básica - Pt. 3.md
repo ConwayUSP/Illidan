@@ -10,11 +10,33 @@ p & \text{se } x=1 \\\\
 
 **Exemplos:** cara ou coroa, filtro de spam, reconhecimento de objetos, diagnóstico de doença, etc.
 
+**Exemplo de distribuição de Bernoulli:**
+
+Suponha que você visita uma livraria e observa se a próxima pessoa irá comprar um romance ou uma HQ. Seja a variável aleatória $X$ tal que $X=1$ se comprar um romance e $X=0$ se comprar uma HQ. Assim, $X$ é uma variável aleatória de Bernoulli.
+
+Se durante a semana, observarmos que a probabilidade de um comprador escolher um romance é de 20% ($p=0,2$), então a distribuição de probabilidade de $X$ será:
+
+$$f(x;p) = \begin{cases} 
+0,2 & \text{se } x=1 \\\\ 
+0,8 & \text{se } x=0 
+\end{cases}$$
+
 ## 2. Distribuição Uniforme sobre Inteiros
 Seja $a \le b$ inteiros. Suponha que o valor de uma variável aleatória $X$ é igualmente provável ser cada um dos inteiros $a, a+1, ..., b-1, b$. Então $X$ tem uma distribuição uniforme sobre inteiros $a, a+1, ..., b-1, b$ e a função de probabilidade é dada por:
 
 $$f(x;a,b) = \begin{cases} 
 \frac{1}{b-a+1} & \text{se } x \in \{a,...,b\} \\\\ 
+0 & \text{caso contrário} 
+\end{cases}$$
+
+**Exemplo de distribuição uniforme sobre inteiros:**
+
+Seja $X$ o valor obtido no lançamento de um dado honesto de 6 faces, então temos que a probabilidade de sair qualquer uma das 6 faces é a mesma. Assim, $X$ é uma variável aleatória com distribuição uniforme, e cujos parâmetros são $a = 1$ e $b = 6$.
+
+Assim, obtemos que a função de probabilidade de $X$ será:
+
+$$f(x;a,b) = \begin{cases} 
+\frac{1}{6} & \text{se } x \in \{1,...,6\} \\\\ 
 0 & \text{caso contrário} 
 \end{cases}$$
 
@@ -25,6 +47,10 @@ $$f(x;n,p) = \begin{cases}
 \binom{n}{x}p^x(1-p)^{n-x} & \text{se } x \in \{0,1,...,n\} \\\\ 
 0 & \text{caso contrário} 
 \end{cases}$$
+
+
+
+<img src="assets/Distribuicao_Binomial.png">
 
 ## 4. Distribuição Hipergeométrica
 Considere $A$ elementos de um tipo e $B$ elementos de um segundo tipo, então $x$ é a quantidade de elementos dentre os $A$ elementos, quando realizados $n$ sorteios sem reposição nos $A+B$ elementos. A função de probabilidade com parâmetros $A$, $B$ e $n$ (para $A+B \ge n$) é:
