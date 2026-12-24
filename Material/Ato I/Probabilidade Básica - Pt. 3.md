@@ -90,8 +90,11 @@ $$Pr(X=N+t \mid X>N) = Pr(X=t)$$
 
 **Exemplo de distribuição Geométrica**
 
+Em um determinado hospital, é observado o sexo da criança até que nasça uma menina. Seja $p=P(G)=0,4$, assuma que nascimentos sucessivos sejam independentes e defina a variável aleatória $X$ = número de nascimentos observados. A probabilidade de 10 crianças nascerem até que seja observado o nascimento de uma menina é dado por:
 
+$f(10;0,4) = (0,6)^{9}(0,4) = 0,00403$
 
+A distribuição Geométrica é o caso particular da distribuição Binomial Negativa (apresentada na seção seguinte) em que $k = 1$.
 
 ## 6. Distribuição Binomial Negativa
 $x$ é a quantidade de tentativas até obter $k$ sucessos, sendo que a chance de obter sucesso em uma tentativa é $p$. A função de probabilidade com parâmetros $p$ e $k$ é:
@@ -103,9 +106,12 @@ $$f(x;k,p) = \begin{cases}
 
 **Exemplo de distribuição Binomial Negativa**
 
-Suponha que um pesquisador quer convocar cinco pessoas para testarem um produto. Seja $p = P$(uma pessoa selecionada aleatoriamente concorda em participar). Se $p=0,2$, qual é a probabilidade de 15 pessoas serem solicitadas antes de serem encontradas cinco que concordem em participar?
+Suponha que um pesquisador quer convocar cinco pessoas para testarem um produto. Seja $p = P(\text{uma pessoa selecionada aleatoriamente concorda em participar})$. Se $p=0,2$, a probabilidade de 15 pessoas ($x=15$) serem solicitadas antes de serem encontradas cinco ($k=5$) que concordem em participar é dada por:
 
+$$f(15;5,0,2) =
+\binom{14}{4}(0,8)^{10}(0,2)^5 = 0,034$$
 
+Note que, em contraste com a variável aleatória binomial, o número de sucessos é fixo e o de tentativas é aleatório. 
 
 ## 7. Distribuição de Poisson
 $x$ é a quantidade de ocorrências em um intervalo de tempo. $\lambda$ é a esperança (média) de eventos nesse intervalo. A função de probabilidade com parâmetro $\lambda$ é:
@@ -124,7 +130,7 @@ $$f(x;\lambda) = \begin{cases}
 
 Um telefone recebe, em média, cinco chamadas por minuto ($\lambda = 5$). Seja a variável aleatória de Poisson $X$ = número de chamadas recebidas por minuto, a probabilidade de que o telefone não receba chamadas durante um intervalo de um minuto é dado por:
 
-$$f(x;5) = \frac{e^{-5}5^0}{0!} = e^{-5} = 0,0067 $$
+$$f(0;5) = \frac{e^{-5}5^0}{0!} = e^{-5} = 0,0067 $$
 
 ---
 
