@@ -4,11 +4,11 @@ Aqui, vamos tratar da base para começar a entender as modelagens que poderemos 
 
 As escolhas ótimas a serem definidas pelos algoritmos que vamos aprender no futuro são todas baseadas em probabilidade e em alguns conceitos levemente mais abstratos que não são aprendidos normalmente no ensino médio.
 
-A ideia é apresentar os tópicos com algum rigor matemático, mas, imediatamente, migrar para implementações computacionais, feitas manualmente e/ou com auxílio de alguma biblioteca.
+A ideia é apresentar os tópicos com rigor matemático de forma clara e direta, preparando a base teórica para os próximos capítulos e implementações computacionais.
 
 Para aprofundamento efetivo, buscar diretamente da fonte, como os materiais deixados nas referências, é uma escolha adequada.
 
-Caso você já tenha afinidade com probabilidade básica, é provável que você não precise ler essa parte. Haverá um **mapa mental** no final deste capítulo para que você **refresque seus miolos** sempre que necessário. 
+Caso você já tenha afinidade com probabilidade básica, é provável que você não precise ler essa parte. Haverá um pequeno **mapa mental** no final deste capítulo para que você **refresque seus miolos** sempre que necessário. 
 
 (Apesar de que, para seu aprendizado, é muito mais válido que você mesmo(a) faça seu próprio mapa mental)
 
@@ -21,70 +21,13 @@ Primeiro, para entender probabilidade, é necessário pensar em **experimentos**
 
 De acordo com o livro **Probability And Statistics**, de DeGroot e Schervish,
 
-Um **experimento** é qualquer processo, **real ou hipotético**, onde os possíveis resultados podem ser identificados à princípio. 
+Um **experimento** é qualquer processo, **real ou hipotético**, onde os possíveis resultados podem ser identificados a princípio. 
 
 A partir disso, podemos abstrair o conceito de **evento**, que é um conjunto bem definido de possíveis resultados de um experimento.
 
 A coleção dos possíveis resultados de um experimento é chamada de **Espaço Amostral** do experimento.
 
-Por exemplo, podemos pensar nas faces de um dado. Como poderíamos representar em código um conjunto com todas as faces de um dado normal? 
-
-Observe:
-
-```cpp
-#include <vector>
-
-std::vector<int> faces = {1, 2, 3, 4, 5, 6};
-```
-
-Caso você não tenha visto a nossa Trilha de C++, logo acima utilizamos a `<vector>` para definir um **array** de inteiros, com todas as faces de um **D6** padrão.
-
-Poderíamos pensar, também, em uma moeda:
-
-```cpp
-#include <vector>
-#include <string>
-
-std::vector<std::string> faces = {"cara", "coroa"};
-```
-
-Essa é uma maneira de definir o nosso conjunto, mas poderíamos utilizar outras estruturas de dados livremente, contanto que não exista nenhum "atrito" na hora de realizarmos consultas. Dependendo, um **Hash Map** pode ser viável.
-
-Para o caso do dado:
-
-```cpp
-#include <unordered_map>
-#include <string>
-
-std::unordered_map<std::string, int> faces;
-
-faces["face_1"] = 1;
-faces["face_2"] = 2;
-faces["face_3"] = 3;
-faces["face_4"] = 4;
-faces["face_5"] = 5;
-faces["face_6"] = 6;
-```
-
-Para o caso da moeda:
-
-```cpp
-#include <unordered_map>
-#include <string>
-
-std::unordered_map<int, std::string> faces;
-
-faces[1] = "cara";
-faces[2] = "coroa";
-```
-
-Depende das suas escolhas para a programação e do que você acha mais confortável. 
-
-Às vezes, também, podemos estar construindo um projeto que depende de otimização e bom desempenho para trabalhar com milhares e milhares de valores. Aqui, a escolha da estrutura correta pode ser um grande diferencial.
-
-Vale ressaltar que, em **C++**, para conjuntos pequenos, contínuos e bem definidos (como faces de um D6), um `std::vector` (ou `std::array`) será **infinitamente** mais rápido do que um `std::unordered_map`. O Hash Map exige o cálculo de hashes e alocação dinâmica de nós, gerando um overhead que prejudica a localidade de cache.
-
-Emtão, a partir daqui, usaremos a `<vector>` para fins de simplicidade e otimização.
+Por exemplo, para o lançamento de um dado comum de 6 faces (**D6**), o espaço amostral é $S = \{1, 2, 3, 4, 5, 6\}$. Para o lançamento de uma moeda, $S = \{\text{cara}, \text{coroa}\}$.
 
 ## Probabilidade
 
@@ -94,10 +37,11 @@ O número **Pr(A)** deve satisfazer três axiomas básicos para satisfazer a def
 
 1) Para todo **Evento A**, $\Pr(A) \ge 0$;
 2) $\Pr(S) = 1$;
-3) Para toda sequência finita de **eventos disjuntos** **A1, A2, ...**,
+3) Para toda sequência finita ou infinita enumerável de **eventos disjuntos** $A_1, A_2, \dots$ (aditividade contável),
 
+$$ \Pr \left( \bigcup_{i=1}^{\infty} A_i \right) = \sum_{i=1}^{\infty} \Pr(A_i) $$
 
-$$ \Pr \left( \bigcup_{i=1}^{n} A_i \right) = \sum_{i=1}^{n} \Pr(A_i) $$
+> **Nota:** Para uma coleção finita $A_1, \dots, A_n$, basta considerar $A_i = \emptyset$ para $i > n$, obtendo $\Pr\left(\bigcup_{i=1}^{n} A_i\right) = \sum_{i=1}^{n} \Pr(A_i)$.
 
 A **interpretação clássica** de probabilidade é baseada no conceito de **resultados equiprováveis**. 
 
@@ -109,34 +53,7 @@ Temos que: $\Pr(A) = \frac{|A|}{|S|}$
 
 **Exemplo 1: rolando dado**
 
-É nítido que, dentre as seis possibilidades com chances iguais, a probabilidade de sair um resultado em específico é **1/6**. Isso, pois, dividimos o nosso **Espaço Amostral** em seis partes iguais! 
-
-```cpp
-#include <iostream>
-#include <vector>
-
-int main(){
-    std::vector<int> faces = {1, 2, 3, 4, 5, 6};
-
-    // Abaixo, usaremos o método size() para obtermos o tamanho do arranjo
-    
-    std::cout << "Tamanho do conjunto: " << faces.size() << std::endl;
-
-    float probA = 1.0 / faces.size();
-
-    std::cout << "Probabilidade de sair um número qualquer em um D6: " << probA << std::endl;
-    return 0;
-}
-```
-
-Compilando e rodando:
-
-```sh
-Tamanho do conjunto: 6
-Probabilidade de sair um número qualquer em um D6: 0.166667
-```
-
-> Perceba que ocorreu ali uma aproximação no valor de ponto flutuante. O resultado poderia ser diferente caso usássemos double ou invés de float? Verifique.
+É nítido que, dentre as seis possibilidades com chances iguais, a probabilidade de sair um resultado em específico é $\frac{1}{6}$. Isso porque dividimos o nosso **Espaço Amostral** em seis partes iguais!
 
 Bacana! Mas, e se quisermos saber a probabilidade de obtermos resultados específicos em dois lançamentos sequenciais do dado?
 
@@ -154,8 +71,11 @@ De maneira um pouco simplista, a intersecção $A \cap B$ diz respeito, justamen
 
 Voltando para o exemplo do dado: se jogarmos ele duas vezes seguidas, qual a probabilidade de obtermos o **número 1** no primeiro e o **número 2** no segundo?
 
-Sendo A = obter 1 no primeiro, B = obter 2 no segundo: 
-$$ \Pr(A \cap B) = \Pr(A) \Pr(B) = \frac{1}{6} \times \frac{1}{6} = \frac{1}{36} $$
+Sendo A = obter 1 no primeiro, B = obter 2 no segundo:
+
+$$
+\Pr(A \cap B) = \Pr(A) \Pr(B) = \frac{1}{6} \times \frac{1}{6} = \frac{1}{36}
+$$
 
 ## A Probabilidade da União de Eventos
 
@@ -167,7 +87,7 @@ Além disso, para todos os eventos A1 e A2, desconsiderando dependência ou inde
 
 **Pr(A1 ∪ A2) = Pr(A1) + Pr(A2) − Pr(A1 ∩ A2).**
 
-Esse resultado pode ser expandido para um número árbitrário finito de eventos. Porém, demonstrar isso foge da proposta deste material. Novamente, a consulta das fontes é recomendada para aprofundamento.
+Esse resultado pode ser expandido para um número arbitrário finito de eventos (Princípio da Inclusão-Exclusão). Porém, demonstrar isso foge da proposta deste material. Novamente, a consulta das fontes é recomendada para aprofundamento.
 
 **Exemplo 3: uma coisa OU outra**
 
@@ -227,7 +147,7 @@ $$ \Pr(A) = \sum_{j=1}^{k} \Pr(B_j)\Pr(A|B_j) $$
 
 Chegamos nesse resultado a partir do seguinte raciocínio:
 
-Os eventos $B_1 \cap A, B_2 \cap A, \dots, B_k \cap A$ formarão uma partição de $A$, da maneira a qual está ilustrada na figura abaixo. Logo, escrevemos:
+Os eventos $B_1 \cap A, B_2 \cap A, \dots, B_k \cap A$ formam uma partição de $A$, pois os $B_j$ são mutuamente disjuntos e cobrem todo o espaço amostral $S$. Logo, escrevemos:
 
 $$ A = (B_1 \cap A) \cup (B_2 \cap A) \cup \dots \cup (B_k \cap A) $$
 
@@ -236,3 +156,58 @@ Além disso, dado que os **k eventos** são disjuntos,
 $$ \Pr(A) = \sum_{j=1}^{k} \Pr(B_j \cap A) $$
 
 Finalmente, se $\Pr(B_j) > 0$ para $j = 1, \dots, k$, então $\Pr(B_j \cap A) = \Pr(B_j)\Pr(A|B_j)$. Substituindo na equação acima, chegaremos no resultado descrito anteriormente.
+
+**Exemplo 5: escolhendo uma moeda ao acaso**
+
+Suponha que temos duas moedas — $B_1$ (honesta, com $\Pr(\text{cara} \mid B_1) = 0{,}5$) e $B_2$ (viciada, com $\Pr(\text{cara} \mid B_2) = 0{,}8$) — e escolhemos uma delas com igual chance ($\Pr(B_1) = \Pr(B_2) = 0{,}5$). Qual a probabilidade de sair cara ($A$)?
+
+Como $\{B_1, B_2\}$ forma uma partição do espaço amostral, aplicamos a Lei da Probabilidade Total:
+
+$$
+\Pr(A) = \Pr(B_1)\Pr(A \mid B_1) + \Pr(B_2)\Pr(A \mid B_2) = (0{,}5)(0{,}5) + (0{,}5)(0{,}8) = 0{,}25 + 0{,}40 = 0{,}65
+$$
+
+## Mapa Mental (Resumo Visual)
+
+```mermaid
+flowchart TD
+    EXP["Experimento Aleatório<br/>processo real ou hipotético"]
+    S["Espaço Amostral S<br/>todos os resultados possíveis"]
+    E["Evento A ⊆ S<br/>subconjunto bem definido"]
+    AX["3 Axiomas de Probabilidade — Pr(A)<br/>1. Pr(A) ≥ 0 (não negatividade)<br/>2. Pr(S) = 1 (normalização)<br/>3. Disjuntos: Pr(⋃ Aᵢ) = Σ Pr(Aᵢ) (aditividade contável)"]
+
+    EXP --> S --> E --> AX
+
+    EQ["Interpretação Clássica<br/>resultados equiprováveis<br/>Pr(A) = |A| / |S|<br/>Ex.: D6 → 1/6"]
+
+    UN["União — 'A OU B'<br/>Pr(A ∪ B) =<br/>Pr(A) + Pr(B) − Pr(A ∩ B)"]
+    DISJ["Eventos Disjuntos<br/>Pr(A ∩ B) = 0<br/>Pr(A ∪ B) = Pr(A) + Pr(B)<br/>Ex.: 1 ou 2 no D6 → 1/3"]
+    IE["Caso Geral (n eventos)<br/>Inclusão-Exclusão"]
+
+    COND["Probabilidade Condicional<br/>exige Pr(B) > 0<br/>Pr(A | B) = Pr(A ∩ B) / Pr(B)<br/>Ex.: T < 8 | T ímpar → 2/3"]
+    IND["Independência — 'A E B'<br/>B não altera Pr(A)<br/>Pr(A ∩ B) = Pr(A) · Pr(B)<br/>Ex.: 1 e 2 no D6 → 1/36"]
+    LPT["Lei da Probabilidade Total<br/>partição B₁…Bₖ de S, Pr(Bⱼ) > 0<br/>Pr(A) = Σ Pr(Bⱼ) · Pr(A | Bⱼ)"]
+
+    AX --> EQ
+    AX --> UN
+    AX --> COND
+
+    UN --> DISJ
+    UN --> IE
+
+    COND --> IND
+    COND --> LPT
+```
+
+---
+
+## Referências & Agradecimentos
+
+### Referências
+
+- **DEGROOT, M. H.; SCHERVISH, M. J.** *Probability and Statistics*. 4th edition. Addison Wesley, 2011. (Principal referência teórica utilizada para axiomas, probabilidade condicional, independência e Lei da Probabilidade Total.)
+
+### Agradecimentos
+
+- Agradecimento especial ao [Professor Doutor Valdinei Freire](https://www.each.usp.br/valdinei/) (EACH-USP), cujo material das aulas de **Introdução à Estatística** serviu de apoio para a construção do Ato I deste projeto.
+- Aos autores e colaboradores do projeto **Illidan** listados no [README](../../README.md).
