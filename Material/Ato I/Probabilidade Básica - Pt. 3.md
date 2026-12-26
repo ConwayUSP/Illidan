@@ -148,6 +148,15 @@ $$f(0;5) = \frac{e^{-5}5^0}{0!} = e^{-5} = 0,0067 $$
 | **Binomial Negativa** | $f(x)=\binom{x-1}{k-1}(1-p)^{x-k}p^k$ | $E[X]=k\frac{1}{p}$ | $Var[X]=k\frac{1-p}{p^2}$ |
 | **Poisson** | $f(x)=e^{-\lambda}\frac{\lambda^x}{x!}$ | $E[X]=\lambda$ | $Var[X]=\lambda$ |
 
-# Referências & Agradecimentos
+---
 
-Este capítulo foi baseado no material das aulas de **Introdução a Estatística** do [Professor Doutor Valdinei Freire](https://www.each.usp.br/valdinei/) da **EACH-USP**, com sua permissão concedida diretamente.
+## Referências & Agradecimentos
+
+### Referências
+
+- **DEGROOT, M. H.; SCHERVISH, M. J.** *Probability and Statistics*. 4th edition. Addison Wesley, 2011. (Referência bibliográfica principal para distribuições discretas de probabilidade.)
+
+### Agradecimentos
+
+- Este capítulo foi baseado no material das aulas de **Introdução à Estatística** do [Professor Doutor Valdinei Freire](https://www.each.usp.br/valdinei/) (EACH-USP), com sua permissão concedida diretamente.
+- Aos autores e colaboradores do projeto **Illidan** listados no [README](../../README.md).
