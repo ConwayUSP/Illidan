@@ -117,3 +117,36 @@ De forma equivalente (e frequentemente mais prática para cálculos), pode-se de
 $$\mathrm{Var}(X) = E(X^2) - [E(X)]^2$$
 
 O **desvio padrão** é a raiz quadrada da variância: $\sigma_X = \sqrt{\mathrm{Var}(X)}$. Ele coloca a dispersão na mesma unidade da variável aleatória $X$.
+
+## Mapa Mental (Resumo Visual)
+
+```mermaid
+flowchart TD
+    VA["Variável Aleatória X<br/>função real X(ω) sobre Ω<br/>Ex.: nº de caras em 3 moedas"]
+
+    DISC["Discreta<br/>conjunto finito ou<br/>infinito enumerável"]
+    CONT["Contínua<br/>valores em um<br/>intervalo de números"]
+
+    FMP["Função de Massa de Probabilidade (f.m.p.)<br/>p(x) = Pr(X = x)<br/>1. p(xᵢ) ≥ 0<br/>2. Σ p(xᵢ) = 1<br/>3. p(x) = 0 caso contrário"]
+
+    ESP["Esperança — E(X) ou μₓ<br/>média ponderada dos valores<br/>E(X) = Σ x · p(x)<br/>(não é probabilidade!)"]
+    LIN["Linearidade da Esperança<br/>(mesmo se dependentes)<br/>E(aX + bY) = a·E(X) + b·E(Y)"]
+    EX_E["Exemplo<br/>P(0) = 1/3, P(1) = 2/3<br/>E(X) = 2/3"]
+
+    VAR["Variância — Var(X)<br/>dispersão em torno da média<br/>Var(X) = E[(X − μₓ)²]"]
+    VAR_ALT["Forma Prática<br/>Var(X) = E(X²) − [E(X)]²"]
+    DP["Desvio Padrão — σₓ<br/>mesma unidade de X<br/>σₓ = √Var(X)"]
+
+    VA --> DISC
+    VA --> CONT
+    DISC --> FMP
+
+    FMP --> ESP
+    FMP --> VAR
+
+    ESP --> LIN
+    ESP --> EX_E
+
+    VAR --> VAR_ALT
+    VAR --> DP
+```
