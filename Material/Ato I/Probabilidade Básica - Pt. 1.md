@@ -242,12 +242,30 @@ Finalmente, se $\Pr(B_j) > 0$ para $j = 1, \dots, k$, então $\Pr(B_j \cap A) = 
 
 ```mermaid
 flowchart TD
-    EXP["Experimento Aleatório"] --> S["Espaço Amostral (S)"]
-    S --> E["Evento (A ⊆ S)"]
-    E --> AX["Axiomas de Probabilidade<br/>Pr(A) ≥ 0 | Pr(S) = 1 | Aditividade Contável"]
-    AX --> EQ["Equiprovável: Pr(A) = |A| / |S|"]
-    AX --> UN["União: Pr(A ∪ B) = Pr(A) + Pr(B) − Pr(A ∩ B)"]
-    AX --> COND["Condicional: Pr(A | B) = Pr(A ∩ B) / Pr(B)"]
-    COND --> IND["Independência: Pr(A ∩ B) = Pr(A)·Pr(B)"]
-    COND --> LPT["Lei da Probabilidade Total:<br/>Pr(A) = Σ Pr(Bj)·Pr(A | Bj)"]
+    EXP["Experimento Aleatório<br/>processo real ou hipotético"]
+    S["Espaço Amostral S<br/>todos os resultados possíveis"]
+    E["Evento A ⊆ S<br/>subconjunto bem definido"]
+    AX["3 Axiomas de Probabilidade — Pr(A)<br/>1. Pr(A) ≥ 0 (não negatividade)<br/>2. Pr(S) = 1 (normalização)<br/>3. Disjuntos: Pr(⋃ Aᵢ) = Σ Pr(Aᵢ) (aditividade contável)"]
+
+    EXP --> S --> E --> AX
+
+    EQ["Interpretação Clássica<br/>resultados equiprováveis<br/>Pr(A) = |A| / |S|<br/>Ex.: D6 → 1/6"]
+
+    UN["União — 'A OU B'<br/>Pr(A ∪ B) =<br/>Pr(A) + Pr(B) − Pr(A ∩ B)"]
+    DISJ["Eventos Disjuntos<br/>Pr(A ∩ B) = 0<br/>Pr(A ∪ B) = Pr(A) + Pr(B)<br/>Ex.: 1 ou 2 no D6 → 1/3"]
+    IE["Caso Geral (n eventos)<br/>Inclusão-Exclusão"]
+
+    COND["Probabilidade Condicional<br/>exige Pr(B) > 0<br/>Pr(A | B) = Pr(A ∩ B) / Pr(B)<br/>Ex.: T < 8 | T ímpar → 2/3"]
+    IND["Independência — 'A E B'<br/>B não altera Pr(A)<br/>Pr(A ∩ B) = Pr(A) · Pr(B)<br/>Ex.: 1 e 2 no D6 → 1/36"]
+    LPT["Lei da Probabilidade Total<br/>partição B₁…Bₖ de S, Pr(Bⱼ) > 0<br/>Pr(A) = Σ Pr(Bⱼ) · Pr(A | Bⱼ)"]
+
+    AX --> EQ
+    AX --> UN
+    AX --> COND
+
+    UN --> DISJ
+    UN --> IE
+
+    COND --> IND
+    COND --> LPT
 ```
