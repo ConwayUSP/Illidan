@@ -12,7 +12,7 @@ São chamadas de **estados** as **situações** nas quais o **agente** pode acab
 
 Cada ação tomada pode fazer, ou não, com que o agente **transite** para um estado diferente, uma nova situação. Cada uma dessas transições produz uma **recomensa** para o agente, a qual, dentre outras coisas, indica o quão bom é estar naquele estado.
 
-## Definindo
+## Definindo um MDP
 
 Então, no fim das contas, como se define um **MDP**? Um **Processo Markoviano de Decisão** é definido por uma **tupla** $\langle \mathcal{S}, \mathcal{A}, T, R \rangle$ onde:
 
@@ -20,6 +20,8 @@ Então, no fim das contas, como se define um **MDP**? Um **Processo Markoviano d
   - $a \in \mathcal{A}$ são ações possíveis;
   - $T : \mathcal{S} \times \mathcal{A} \times \mathcal{S} \to [0, 1]$ é a função de transição; e
   - $R : \mathcal{S} \times \mathcal{A} \times \mathcal{S} \to \mathbb{R}$ é a função recompensa.
+
+  Além disso, precisamos definir a **Propriedade de Markov**. Ela descreve que *o futuro depende unicamente do presente*. No caso, quando estamos descrevendo o nosso processo estocástico, as probabilidades referentes às transições para estados futuros têm como condição (pense em probabilidade condicional aqui) **unica e exclusivamente** o estado no qual o agente se encontra atualmente. Isso é muito importante e é a máxima que irá nos guiar de agora em diante.
 
 ## A Interface Agente-Ambiente
 
