@@ -272,3 +272,17 @@ flowchart TD
     COND --> IND
     COND --> LPT
 ```
+
+---
+
+## Referências & Agradecimentos
+
+### Referências
+
+- **DEGROOT, M. H.; SCHERVISH, M. J.** *Probability and Statistics*. 4th edition. Addison Wesley, 2011. (Principal referência teórica utilizada para axiomas, probabilidade condicional, independência e Lei da Probabilidade Total.)
+- **Documentação C++ (`cppreference`):** contêineres [`std::vector`](https://en.cppreference.com/w/cpp/container/vector), [`std::unordered_map`](https://en.cppreference.com/w/cpp/container/unordered_map) e manipulação de precisão com [`<iomanip>`](https://en.cppreference.com/w/cpp/header/iomanip).
+
+### Agradecimentos
+
+- Agradecimento especial ao [Professor Doutor Valdinei Freire](https://www.each.usp.br/valdinei/) (EACH-USP), cujo material das aulas de **Introdução à Estatística** serviu de apoio para a construção do Ato I deste projeto.
+- Aos autores e colaboradores do projeto **Illidan** listados no [README](../../README.md).
