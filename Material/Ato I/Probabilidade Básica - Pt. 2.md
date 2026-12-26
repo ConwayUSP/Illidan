@@ -110,10 +110,10 @@ $$E(aX + bY) = a\,E(X) + b\,E(Y)$$
 
 Enquanto a esperança $E(X) = \mu_X$ mede o "centro" da distribuição, a **variância** mede o quanto os valores de $X$ se espalham em torno dessa média:
 
-$$\operatorname{Var}(X) = E\left[(X - \mu_X)^2\right] = \sum_{x \in D} (x - \mu_X)^2 \cdot p(x)$$
+$$\mathrm{Var}(X) = E\left[(X - \mu_X)^2\right] = \sum_{x \in D} (x - \mu_X)^2 \cdot p(x)$$
 
 De forma equivalente (e frequentemente mais prática para cálculos), pode-se demonstrar que:
 
-$$\operatorname{Var}(X) = E(X^2) - [E(X)]^2$$
+$$\mathrm{Var}(X) = E(X^2) - [E(X)]^2$$
 
-O **desvio padrão** é a raiz quadrada da variância: $\sigma_X = \sqrt{\operatorname{Var}(X)}$. Ele coloca a dispersão na mesma unidade da variável aleatória $X$.
+O **desvio padrão** é a raiz quadrada da variância: $\sigma_X = \sqrt{\mathrm{Var}(X)}$. Ele coloca a dispersão na mesma unidade da variável aleatória $X$.
