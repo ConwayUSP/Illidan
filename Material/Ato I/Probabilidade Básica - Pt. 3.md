@@ -88,6 +88,7 @@ $$f(x;p) = \begin{cases}
 \end{cases}$$
 
 *Propriedade de Falta de Memória:* Deixe $X$ ter a distribuição geométrica com parâmetro $p$ e seja $k \ge 0$. Então, para todo inteiro $t \ge 1$:
+
 $$\Pr(X=k+t \mid X>k) = \Pr(X=t)$$
 
 **Exemplo de distribuição Geométrica**
