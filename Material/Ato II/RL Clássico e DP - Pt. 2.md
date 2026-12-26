@@ -1,5 +1,58 @@
 # RL Clássico e DP - Pt. 2: Políticas e Funções de Valor
 
+Tendo a ideia de **MDP** um pouco mais esclarecida na nossa mente, podemos partir para a **construção e avaliação de políticas**.
+
+## Definindo Política
+
+O que seria uma **Política**? Podemos dizer que seria uma estratégia de decisão do nosso agente, de modo que, em certas situações, ele será orientado a tomar certas decisões. Essa orientação pode ser **determinística** ou **estocástica**. Como assim?
+
+Falando de maneira matemática, uma **política determinística** é uma função que mapeia em ações o subconjunto de estados não terminais. Neste caso, essas ações seriam, justamente, aquelas que **sempre** seriam tomadas pelo agente quando ele perceber cada estado que foi mapeado.
+
+<br>
+
+```math
+\pi : S \to A, \quad \pi(s) = a \quad (\text{ou } \pi(s, n) = a \text{ no horizonte finito}).
+```
+
+<br>
+
+Diferentemente, uma **política estocástica** funciona como uma **distribuição de probabilidade**. Para cada estado $s \in S$, ela define uma distribuição de probabilidade sobre as ações disponíveis $A(s)$, cuja soma é $1$.
+
+<br>
+
+```math
+\begin{aligned}
+\pi(a \mid s) &= \Pr(a_t = a \mid s_t = s), \quad \text{com } \pi(a \mid s) \in [0, 1] \\[1em]
+\sum_{a \in A(s)} \pi(a \mid s) &= 1, \quad \text{para todo } s \in S.
+\end{aligned}
+```
+
+<br>
+
+Funciona assim: dado que estou no estado $s$, qual a probabilidade de eu tomar a ação $a$? 
+
+Ou seja, para cada estado, vai existir uma distribuição sobre o conjunto de cada uma das ações possíveis. Logo, a escolha da ação é estocástica/aleatória.
+
+Observe que a política determinística é um caso particular da estocástica. Reflita sobre isso.
+
+### Política Estacionária vs. Não Estacionária
+
+Além de ser determinística ou estocástica, uma política também pode ser classificada quanto à dependência do tempo:
+
+- **Política estacionária:** não depende da etapa ou instante de tempo — a decisão é função apenas do estado atual $s$. É o caso usual em **horizontes infinitos ou indeterminados** (ex.: $\pi(s)$ ou $\pi(a \mid s)$).
+- **Política não estacionária:** varia conforme a etapa $n$ (ou o tempo $t$) em que o agente se encontra. É necessária em **horizontes finitos**, pois a melhor ação em um mesmo estado $s$ pode mudar dependendo de quantos passos ainda restam até o fim (ex.: $\pi(s, n)$ ou $\pi_n(a \mid s)$).
+
+<br>
+
+```math
+\begin{aligned}
+\text{Estacionária:} &\quad \pi : S \to A, \quad \pi(s) = a \\[1em]
+\text{Não estacionária:} &\quad \pi : S \times \{0, \dots, N - 1\} \to A, \quad \pi(s, n) = a
+\end{aligned}
+```
+
+<br>
+
 ## Avaliação de Política: Horizonte Finito
 
 Considere primeiro o **horizonte finito**, substituindo $G_0 = \sum_{t=0}^{N-1} r_t$ na definição de $V^\pi(s)$:
