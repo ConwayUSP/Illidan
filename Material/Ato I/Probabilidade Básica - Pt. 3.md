@@ -1,10 +1,12 @@
-# Distribuições Típicas de Variáveis Aleatórias Discretas
+# Probabilidade Básica - Pt. 3: Distribuições Típicas de Variáveis Aleatórias Discretas
+
+Com a definição de variável aleatória, f.m.p., esperança e variância da Pt. 2, reunimos abaixo as principais distribuições discretas clássicas como referência rápida antes de avançarmos para o [Ato II](../Ato%20II/RL%20Cl%C3%A1ssico%20e%20DP%20-%20Pt.%201.md) (MDPs e Programação Dinâmica).
 
 ## 1. Distribuição de Bernoulli
 Uma variável aleatória $X$ que toma apenas dois valores (0 e 1) com $Pr(X=1)=p$ tem a distribuição de Bernoulli com parâmetro $p$.
 
 $$f(x;p) = \begin{cases} 
-p & \text{se } x=1 \\\\ 
+p & \text{se } x=1 \\ 
 1-p & \text{se } x=0 
 \end{cases}$$
 
@@ -17,7 +19,7 @@ Suponha que você visita uma livraria e observa se a próxima pessoa irá compra
 Se durante a semana, observarmos que a probabilidade de um comprador escolher um romance é de 20% ($p=0,2$), então a distribuição de probabilidade de $X$ será:
 
 $$f(x;p) = \begin{cases} 
-0,2 & \text{se } x=1 \\\\ 
+0,2 & \text{se } x=1 \\ 
 0,8 & \text{se } x=0 
 \end{cases}$$
 
@@ -25,7 +27,7 @@ $$f(x;p) = \begin{cases}
 Seja $a \le b$ inteiros. Suponha que o valor de uma variável aleatória $X$ é igualmente provável ser cada um dos inteiros $a, a+1, ..., b-1, b$. Então $X$ tem uma distribuição uniforme sobre inteiros $a, a+1, ..., b-1, b$ e a função de probabilidade é dada por:
 
 $$f(x;a,b) = \begin{cases} 
-\frac{1}{b-a+1} & \text{se } x \in \{a,...,b\} \\\\ 
+\frac{1}{b-a+1} & \text{se } x \in \{a,...,b\} \\ 
 0 & \text{caso contrário} 
 \end{cases}$$
 
@@ -36,7 +38,7 @@ Seja $X$ o valor obtido no lançamento de um dado honesto de 6 faces, então tem
 Assim, obtemos que a função de probabilidade de $X$ será:
 
 $$f(x;a,b) = \begin{cases} 
-\frac{1}{6} & \text{se } x \in \{1,...,6\} \\\\ 
+\frac{1}{6} & \text{se } x \in \{1,...,6\} \\ 
 0 & \text{caso contrário} 
 \end{cases}$$
 
@@ -44,7 +46,7 @@ $$f(x;a,b) = \begin{cases}
 $x$ é a quantidade de acertos em $n$ tentativas com chance de sucesso $p$. A função de probabilidade com parâmetros $n$ e $p$ é:
 
 $$f(x;n,p) = \begin{cases} 
-\binom{n}{x}p^x(1-p)^{n-x} & \text{se } x \in \{0,1,...,n\} \\\\ 
+\binom{n}{x}p^x(1-p)^{n-x} & \text{se } x \in \{0,1,...,n\} \\ 
 0 & \text{caso contrário} 
 \end{cases}$$
 
@@ -64,7 +66,7 @@ A imagem a seguir ilustra as diferentes combinações possíveis de sucessos e f
 Considere $A$ elementos de um tipo e $B$ elementos de um segundo tipo, então $x$ é a quantidade de elementos dentre os $A$ elementos, quando realizados $n$ sorteios sem reposição nos $A+B$ elementos. A função de probabilidade com parâmetros $A$, $B$ e $n$ (para $A+B \ge n$) é:
 
 $$f(x;A,B,n) = \begin{cases} 
-\frac{\binom{A}{x}\binom{B}{n-x}}{\binom{A+B}{n}} & \text{se } \max\{0,n-B\} \le x \le \min\{n,A\} \\\\ 
+\frac{\binom{A}{x}\binom{B}{n-x}}{\binom{A+B}{n}} & \text{se } \max\{0,n-B\} \le x \le \min\{n,A\} \\ 
 0 & \text{caso contrário} 
 \end{cases}$$
 
@@ -72,27 +74,27 @@ $$f(x;A,B,n) = \begin{cases}
 
 **Exemplo de distribuição Hipergeométrica**
 
-Suponha que em um lote de $N=100$ peças, $A=10$ sejam defeituosas. Escolhendo $n=5$ peças sem reposição, a probabilidade de não se obter peças defeituosas é dada por:
+Suponha que em um lote de $N=100$ peças, $A=10$ sejam defeituosas e $B=90$ não sejam defeituosas. Escolhendo $n=5$ peças sem reposição, a probabilidade de não se obter peças defeituosas ($x=0$) é dada por:
 
-$$f(x;A,B,n) =
+$$f(0;10,90,5) =
 \frac{\binom{10}{0}\binom{90}{5}}{\binom{100}{5}} \approx 0,584$$
 
 ## 5. Distribuição Geométrica
 $x$ é a quantidade de tentativas até obter um sucesso, sendo que a chance de obter sucesso em uma tentativa é $p$. A função de probabilidade com parâmetro $p$ é:
 
 $$f(x;p) = \begin{cases} 
-(1-p)^{x-1}p & \text{se } x \in \{1,2,...\} \\\\ 
+(1-p)^{x-1}p & \text{se } x \in \{1,2,...\} \\ 
 0 & \text{caso contrário} 
 \end{cases}$$
 
-*Propriedade de Falta de Memória:* Deixe $X$ ter a distribuição geométrica com parâmetro $p$ e seja $k \ge 0$. Então para todo inteiro $t \ge 0$:
-$$Pr(X=N+t \mid X>N) = Pr(X=t)$$
+*Propriedade de Falta de Memória:* Deixe $X$ ter a distribuição geométrica com parâmetro $p$ e seja $k \ge 0$. Então, para todo inteiro $t \ge 1$:
+$$\Pr(X=k+t \mid X>k) = \Pr(X=t)$$
 
 **Exemplo de distribuição Geométrica**
 
-Em um determinado hospital, é observado o sexo da criança até que nasça uma menina. Seja $p=P(G)=0,4$, assuma que nascimentos sucessivos sejam independentes e defina a variável aleatória $X$ = número de nascimentos observados. A probabilidade de 10 crianças nascerem até que seja observado o nascimento de uma menina é dado por:
+Em um determinado hospital, é observado o sexo da criança até que nasça uma menina. Seja $p=P(G)=0,4$, assuma que nascimentos sucessivos sejam independentes e defina a variável aleatória $X$ = número de nascimentos observados até (e incluindo) o primeiro nascimento de menina. A probabilidade de que a primeira menina seja exatamente a 10ª criança observada ($x=10$) é dada por:
 
-$f(10;0,4) = (0,6)^{9}(0,4) = 0,00403$
+$f(10;0,4) = (0,6)^{9}(0,4) \approx 0,00403$
 
 A distribuição Geométrica é o caso particular da distribuição Binomial Negativa (apresentada na seção seguinte) em que $k = 1$.
 
@@ -100,16 +102,16 @@ A distribuição Geométrica é o caso particular da distribuição Binomial Neg
 $x$ é a quantidade de tentativas até obter $k$ sucessos, sendo que a chance de obter sucesso em uma tentativa é $p$. A função de probabilidade com parâmetros $p$ e $k$ é:
 
 $$f(x;k,p) = \begin{cases} 
-\binom{x-1}{k-1}(1-p)^{x-k}p^k & \text{se } x \in \{k,k+1,...\} \\\\ 
+\binom{x-1}{k-1}(1-p)^{x-k}p^k & \text{se } x \in \{k,k+1,...\} \\ 
 0 & \text{caso contrário} 
 \end{cases}$$
 
 **Exemplo de distribuição Binomial Negativa**
 
-Suponha que um pesquisador quer convocar cinco pessoas para testarem um produto. Seja $p = P$(uma pessoa selecionada aleatoriamente concorda em participar). Se $p=0,2$, a probabilidade de 15 pessoas ($x=15$) serem solicitadas antes de serem encontradas cinco ($k=5$) que concordem em participar é dada por:
+Suponha que um pesquisador quer convocar cinco pessoas para testarem um produto. Seja $p = P$(uma pessoa selecionada aleatoriamente concorda em participar). Se $p=0,2$, a probabilidade de a quinta pessoa ($k=5$) que concorda em participar ser encontrada exatamente na 15ª solicitação ($x=15$) é dada por:
 
 $$f(15;5,0,2) =
-\binom{14}{4}(0,8)^{10}(0,2)^5 = 0,034$$
+\binom{14}{4}(0,8)^{10}(0,2)^5 \approx 0,034$$
 
 Note que, em contraste com a variável aleatória binomial, o número de sucessos é fixo e o de tentativas é aleatório. 
 
@@ -117,7 +119,7 @@ Note que, em contraste com a variável aleatória binomial, o número de sucesso
 $x$ é a quantidade de ocorrências em um intervalo de tempo. $\lambda$ é a esperança (média) de eventos nesse intervalo. A função de probabilidade com parâmetro $\lambda$ é:
 
 $$f(x;\lambda) = \begin{cases} 
-\frac{e^{-\lambda}\lambda^x}{x!} & \text{se } x \in \{0,1,...\} \\\\ 
+\frac{e^{-\lambda}\lambda^x}{x!} & \text{se } x \in \{0,1,...\} \\ 
 0 & \text{caso contrário} 
 \end{cases}$$
 
