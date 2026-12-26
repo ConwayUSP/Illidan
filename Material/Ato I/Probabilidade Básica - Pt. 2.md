@@ -150,3 +150,16 @@ flowchart TD
     VAR --> VAR_ALT
     VAR --> DP
 ```
+
+---
+
+## Referências & Agradecimentos
+
+### Referências
+
+- **DEGROOT, M. H.; SCHERVISH, M. J.** *Probability and Statistics*. 4th edition. Addison Wesley, 2011. (Principal referência teórica utilizada para variáveis aleatórias discretas, função de massa de probabilidade, esperança e variância.)
+
+### Agradecimentos
+
+- Agradecimento especial ao [Professor Doutor Valdinei Freire](https://www.each.usp.br/valdinei/) (EACH-USP), cujo material das aulas de **Introdução à Estatística** serviu de apoio para a construção do Ato I deste projeto.
+- Aos autores e colaboradores do projeto **Illidan** listados no [README](../../README.md).
