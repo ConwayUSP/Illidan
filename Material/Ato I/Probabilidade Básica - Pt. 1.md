@@ -4,7 +4,7 @@ Aqui, vamos tratar da base para começar a entender as modelagens que poderemos 
 
 As escolhas ótimas a serem definidas pelos algoritmos que vamos aprender no futuro são todas baseadas em probabilidade e em alguns conceitos levemente mais abstratos que não são aprendidos normalmente no ensino médio.
 
-A ideia é apresentar os tópicos com algum rigor matemático, mas, imediatamente, migrar para implementações computacionais, feitas manualmente e/ou com auxílio de alguma biblioteca.
+A ideia é apresentar os tópicos com rigor matemático de forma clara e direta, preparando a base teórica para os próximos capítulos e implementações computacionais.
 
 Para aprofundamento efetivo, buscar diretamente da fonte, como os materiais deixados nas referências, é uma escolha adequada.
 
@@ -27,64 +27,7 @@ A partir disso, podemos abstrair o conceito de **evento**, que é um conjunto be
 
 A coleção dos possíveis resultados de um experimento é chamada de **Espaço Amostral** do experimento.
 
-Por exemplo, podemos pensar nas faces de um dado. Como poderíamos representar em código um conjunto com todas as faces de um dado normal? 
-
-Observe:
-
-```cpp
-#include <vector>
-
-std::vector<int> faces = {1, 2, 3, 4, 5, 6};
-```
-
-Caso você não tenha visto a nossa Trilha de C++, logo acima utilizamos a `<vector>` para definir um **array** de inteiros, com todas as faces de um **D6** padrão.
-
-Poderíamos pensar, também, em uma moeda:
-
-```cpp
-#include <vector>
-#include <string>
-
-std::vector<std::string> faces = {"cara", "coroa"};
-```
-
-Essa é uma maneira de definir o nosso conjunto, mas poderíamos utilizar outras estruturas de dados livremente, contanto que não exista nenhum "atrito" na hora de realizarmos consultas. Dependendo, um **Hash Map** pode ser viável.
-
-Para o caso do dado:
-
-```cpp
-#include <unordered_map>
-#include <string>
-
-std::unordered_map<std::string, int> faces;
-
-faces["face_1"] = 1;
-faces["face_2"] = 2;
-faces["face_3"] = 3;
-faces["face_4"] = 4;
-faces["face_5"] = 5;
-faces["face_6"] = 6;
-```
-
-Para o caso da moeda:
-
-```cpp
-#include <unordered_map>
-#include <string>
-
-std::unordered_map<int, std::string> faces;
-
-faces[1] = "cara";
-faces[2] = "coroa";
-```
-
-Depende das suas escolhas para a programação e do que você acha mais confortável. 
-
-Às vezes, também, podemos estar construindo um projeto que depende de otimização e bom desempenho para trabalhar com milhares e milhares de valores. Aqui, a escolha da estrutura correta pode ser um grande diferencial.
-
-Vale ressaltar que, em **C++**, para conjuntos pequenos, contínuos e bem definidos (como faces de um D6), um `std::vector` (ou `std::array`) será **infinitamente** mais rápido do que um `std::unordered_map`. O Hash Map exige o cálculo de hashes e alocação dinâmica de nós, gerando um overhead que prejudica a localidade de cache.
-
-Então, a partir daqui, usaremos a `<vector>` para fins de simplicidade e otimização.
+Por exemplo, para o lançamento de um dado comum de 6 faces (**D6**), o espaço amostral é $S = \{1, 2, 3, 4, 5, 6\}$. Para o lançamento de uma moeda, $S = \{\text{cara}, \text{coroa}\}$.
 
 ## Probabilidade
 
@@ -110,34 +53,7 @@ Temos que: $\Pr(A) = \frac{|A|}{|S|}$
 
 **Exemplo 1: rolando dado**
 
-É nítido que, dentre as seis possibilidades com chances iguais, a probabilidade de sair um resultado em específico é **1/6**. Isso, pois, dividimos o nosso **Espaço Amostral** em seis partes iguais! 
-
-```cpp
-#include <iostream>
-#include <vector>
-
-int main(){
-    std::vector<int> faces = {1, 2, 3, 4, 5, 6};
-
-    // Abaixo, usaremos o método size() para obtermos o tamanho do arranjo
-    
-    std::cout << "Tamanho do conjunto: " << faces.size() << std::endl;
-
-    double probA = 1.0 / faces.size();
-
-    std::cout << "Probabilidade de sair um número qualquer em um D6: " << probA << std::endl;
-    return 0;
-}
-```
-
-Compilando e rodando:
-
-```sh
-Tamanho do conjunto: 6
-Probabilidade de sair um número qualquer em um D6: 0.166667
-```
-
-> Perceba que ocorreu ali uma aproximação na exibição do valor de ponto flutuante (por padrão, `std::cout` exibe apenas 6 dígitos significativos). Para comparar a precisão real entre `float` e `double`, utilize `<iomanip>` com `std::setprecision(15)` (lembrando que `1.0` é um literal `double`; atribuí-lo a um `float` realiza conversão/truncamento implícito). Verifique na prática com o código em `coding/cpp_version/probabilidade_basica.cpp`.
+É nítido que, dentre as seis possibilidades com chances iguais, a probabilidade de sair um resultado em específico é $\frac{1}{6}$. Isso porque dividimos o nosso **Espaço Amostral** em seis partes iguais!
 
 Bacana! Mas, e se quisermos saber a probabilidade de obtermos resultados específicos em dois lançamentos sequenciais do dado?
 
@@ -241,6 +157,16 @@ $$ \Pr(A) = \sum_{j=1}^{k} \Pr(B_j \cap A) $$
 
 Finalmente, se $\Pr(B_j) > 0$ para $j = 1, \dots, k$, então $\Pr(B_j \cap A) = \Pr(B_j)\Pr(A|B_j)$. Substituindo na equação acima, chegaremos no resultado descrito anteriormente.
 
+**Exemplo 5: escolhendo uma moeda ao acaso**
+
+Suponha que temos duas moedas — $B_1$ (honesta, com $\Pr(\text{cara} \mid B_1) = 0{,}5$) e $B_2$ (viciada, com $\Pr(\text{cara} \mid B_2) = 0{,}8$) — e escolhemos uma delas com igual chance ($\Pr(B_1) = \Pr(B_2) = 0{,}5$). Qual a probabilidade de sair cara ($A$)?
+
+Como $\{B_1, B_2\}$ forma uma partição do espaço amostral, aplicamos a Lei da Probabilidade Total:
+
+$$
+\Pr(A) = \Pr(B_1)\Pr(A \mid B_1) + \Pr(B_2)\Pr(A \mid B_2) = (0{,}5)(0{,}5) + (0{,}5)(0{,}8) = 0{,}25 + 0{,}40 = 0{,}65
+$$
+
 ## Mapa Mental (Resumo Visual)
 
 ```mermaid
@@ -280,7 +206,6 @@ flowchart TD
 ### Referências
 
 - **DEGROOT, M. H.; SCHERVISH, M. J.** *Probability and Statistics*. 4th edition. Addison Wesley, 2011. (Principal referência teórica utilizada para axiomas, probabilidade condicional, independência e Lei da Probabilidade Total.)
-- **Documentação C++ (`cppreference`):** contêineres [`std::vector`](https://en.cppreference.com/w/cpp/container/vector), [`std::unordered_map`](https://en.cppreference.com/w/cpp/container/unordered_map) e manipulação de precisão com [`<iomanip>`](https://en.cppreference.com/w/cpp/header/iomanip).
 
 ### Agradecimentos
 
