@@ -98,7 +98,7 @@ O número **Pr(A)** deve satisfazer três axiomas básicos para satisfazer a def
 
 $$ \Pr \left( \bigcup_{i=1}^{\infty} A_i \right) = \sum_{i=1}^{\infty} \Pr(A_i) $$
 
-*(Para uma coleção finita $A_1, \dots, A_n$, basta considerar $A_i = \emptyset$ para $i > n$, obtendo $\Pr(\bigcup_{i=1}^{n} A_i) = \sum_{i=1}^{n} \Pr(A_i)$.)*
+> **Nota:** Para uma coleção finita $A_1, \dots, A_n$, basta considerar $A_i = \emptyset$ para $i > n$, obtendo $\Pr\left(\bigcup_{i=1}^{n} A_i\right) = \sum_{i=1}^{n} \Pr(A_i)$.
 
 A **interpretação clássica** de probabilidade é baseada no conceito de **resultados equiprováveis**. 
 
@@ -155,8 +155,11 @@ De maneira um pouco simplista, a intersecção $A \cap B$ diz respeito, justamen
 
 Voltando para o exemplo do dado: se jogarmos ele duas vezes seguidas, qual a probabilidade de obtermos o **número 1** no primeiro e o **número 2** no segundo?
 
-Sendo A = obter 1 no primeiro, B = obter 2 no segundo: 
-$$ \Pr(A \cap B) = \Pr(A) \Pr(B) = \frac{1}{6} \times \frac{1}{6} = \frac{1}{36} $$
+Sendo A = obter 1 no primeiro, B = obter 2 no segundo:
+
+$$
+\Pr(A \cap B) = \Pr(A) \Pr(B) = \frac{1}{6} \times \frac{1}{6} = \frac{1}{36}
+$$
 
 ## A Probabilidade da União de Eventos
 
