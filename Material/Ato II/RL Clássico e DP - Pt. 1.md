@@ -117,3 +117,17 @@ $$G_t = R_{t+1} + \gamma R_{t+2} + \gamma^2 R_{t+3} + \cdots = \sum_{k=0}^{\inft
 onde $\gamma$ é um parâmetro, $0 \le \gamma \le 1$, denominado **taxa de desconto**.
 
 Essa taxa de desconto faz com que tenhamos **a convergência para um valor**.
+
+---
+
+## Referências & Agradecimentos
+
+### Referências
+
+- **SUTTON, R. S.; BARTO, A. G.** *Reinforcement Learning: An Introduction*. Second Edition. MIT Press, 2018. (Principal referência teórica para Processos Markovianos de Decisão, interface agente-ambiente, dinâmica de transição e retornos descontados.)
+- **DEGROOT, M. H.; SCHERVISH, M. J.** *Probability and Statistics*. 4th edition. Addison Wesley, 2011. (Referência complementar para os conceitos de probabilidade condicional e recompensas estocásticas.)
+
+### Agradecimentos
+
+- Agradecimento especial ao [Professor Doutor Valdinei Freire](https://www.each.usp.br/valdinei/) (EACH-USP), cujo material serviu de apoio para a construção do Ato II deste projeto.
+- Aos autores e colaboradores do projeto **Illidan** listados no [README](../../README.md): [Lucas Neves Souza](https://github.com/fatorarpolinomio) e [Letícia Sati](https://github.com/sati-dev2007).
