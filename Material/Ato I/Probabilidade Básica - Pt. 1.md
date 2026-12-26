@@ -8,7 +8,7 @@ A ideia é apresentar os tópicos com algum rigor matemático, mas, imediatament
 
 Para aprofundamento efetivo, buscar diretamente da fonte, como os materiais deixados nas referências, é uma escolha adequada.
 
-Caso você já tenha afinidade com probabilidade básica, é provável que você não precise ler essa parte. Haverá um **mapa mental** no final deste capítulo para que você **refresque seus miolos** sempre que necessário. 
+Caso você já tenha afinidade com probabilidade básica, é provável que você não precise ler essa parte. Haverá um pequeno **mapa mental** no final deste capítulo para que você **refresque seus miolos** sempre que necessário. 
 
 (Apesar de que, para seu aprendizado, é muito mais válido que você mesmo(a) faça seu próprio mapa mental)
 
@@ -21,7 +21,7 @@ Primeiro, para entender probabilidade, é necessário pensar em **experimentos**
 
 De acordo com o livro **Probability And Statistics**, de DeGroot e Schervish,
 
-Um **experimento** é qualquer processo, **real ou hipotético**, onde os possíveis resultados podem ser identificados à princípio. 
+Um **experimento** é qualquer processo, **real ou hipotético**, onde os possíveis resultados podem ser identificados a princípio. 
 
 A partir disso, podemos abstrair o conceito de **evento**, que é um conjunto bem definido de possíveis resultados de um experimento.
 
@@ -84,7 +84,7 @@ Depende das suas escolhas para a programação e do que você acha mais confort�
 
 Vale ressaltar que, em **C++**, para conjuntos pequenos, contínuos e bem definidos (como faces de um D6), um `std::vector` (ou `std::array`) será **infinitamente** mais rápido do que um `std::unordered_map`. O Hash Map exige o cálculo de hashes e alocação dinâmica de nós, gerando um overhead que prejudica a localidade de cache.
 
-Emtão, a partir daqui, usaremos a `<vector>` para fins de simplicidade e otimização.
+Então, a partir daqui, usaremos a `<vector>` para fins de simplicidade e otimização.
 
 ## Probabilidade
 
@@ -94,10 +94,11 @@ O número **Pr(A)** deve satisfazer três axiomas básicos para satisfazer a def
 
 1) Para todo **Evento A**, $\Pr(A) \ge 0$;
 2) $\Pr(S) = 1$;
-3) Para toda sequência finita de **eventos disjuntos** **A1, A2, ...**,
+3) Para toda sequência finita ou infinita enumerável de **eventos disjuntos** $A_1, A_2, \dots$ (aditividade contável),
 
+$$ \Pr \left( \bigcup_{i=1}^{\infty} A_i \right) = \sum_{i=1}^{\infty} \Pr(A_i) $$
 
-$$ \Pr \left( \bigcup_{i=1}^{n} A_i \right) = \sum_{i=1}^{n} \Pr(A_i) $$
+*(Para uma coleção finita $A_1, \dots, A_n$, basta considerar $A_i = \emptyset$ para $i > n$, obtendo $\Pr(\bigcup_{i=1}^{n} A_i) = \sum_{i=1}^{n} \Pr(A_i)$.)*
 
 A **interpretação clássica** de probabilidade é baseada no conceito de **resultados equiprováveis**. 
 
@@ -122,7 +123,7 @@ int main(){
     
     std::cout << "Tamanho do conjunto: " << faces.size() << std::endl;
 
-    float probA = 1.0 / faces.size();
+    double probA = 1.0 / faces.size();
 
     std::cout << "Probabilidade de sair um número qualquer em um D6: " << probA << std::endl;
     return 0;
@@ -136,7 +137,7 @@ Tamanho do conjunto: 6
 Probabilidade de sair um número qualquer em um D6: 0.166667
 ```
 
-> Perceba que ocorreu ali uma aproximação no valor de ponto flutuante. O resultado poderia ser diferente caso usássemos double ou invés de float? Verifique.
+> Perceba que ocorreu ali uma aproximação na exibição do valor de ponto flutuante (por padrão, `std::cout` exibe apenas 6 dígitos significativos). Para comparar a precisão real entre `float` e `double`, utilize `<iomanip>` com `std::setprecision(15)` (lembrando que `1.0` é um literal `double`; atribuí-lo a um `float` realiza conversão/truncamento implícito). Verifique na prática com o código em `coding/cpp_version/probabilidade_basica.cpp`.
 
 Bacana! Mas, e se quisermos saber a probabilidade de obtermos resultados específicos em dois lançamentos sequenciais do dado?
 
@@ -167,7 +168,7 @@ Além disso, para todos os eventos A1 e A2, desconsiderando dependência ou inde
 
 **Pr(A1 ∪ A2) = Pr(A1) + Pr(A2) − Pr(A1 ∩ A2).**
 
-Esse resultado pode ser expandido para um número árbitrário finito de eventos. Porém, demonstrar isso foge da proposta deste material. Novamente, a consulta das fontes é recomendada para aprofundamento.
+Esse resultado pode ser expandido para um número arbitrário finito de eventos (Princípio da Inclusão-Exclusão). Porém, demonstrar isso foge da proposta deste material. Novamente, a consulta das fontes é recomendada para aprofundamento.
 
 **Exemplo 3: uma coisa OU outra**
 
@@ -227,7 +228,7 @@ $$ \Pr(A) = \sum_{j=1}^{k} \Pr(B_j)\Pr(A|B_j) $$
 
 Chegamos nesse resultado a partir do seguinte raciocínio:
 
-Os eventos $B_1 \cap A, B_2 \cap A, \dots, B_k \cap A$ formarão uma partição de $A$, da maneira a qual está ilustrada na figura abaixo. Logo, escrevemos:
+Os eventos $B_1 \cap A, B_2 \cap A, \dots, B_k \cap A$ formam uma partição de $A$, pois os $B_j$ são mutuamente disjuntos e cobrem todo o espaço amostral $S$. Logo, escrevemos:
 
 $$ A = (B_1 \cap A) \cup (B_2 \cap A) \cup \dots \cup (B_k \cap A) $$
 
@@ -236,3 +237,17 @@ Além disso, dado que os **k eventos** são disjuntos,
 $$ \Pr(A) = \sum_{j=1}^{k} \Pr(B_j \cap A) $$
 
 Finalmente, se $\Pr(B_j) > 0$ para $j = 1, \dots, k$, então $\Pr(B_j \cap A) = \Pr(B_j)\Pr(A|B_j)$. Substituindo na equação acima, chegaremos no resultado descrito anteriormente.
+
+## Mapa Mental (Resumo Visual)
+
+```mermaid
+flowchart TD
+    EXP["Experimento Aleatório"] --> S["Espaço Amostral (S)"]
+    S --> E["Evento (A ⊆ S)"]
+    E --> AX["Axiomas de Probabilidade<br/>Pr(A) ≥ 0 | Pr(S) = 1 | Aditividade Contável"]
+    AX --> EQ["Equiprovável: Pr(A) = |A| / |S|"]
+    AX --> UN["União: Pr(A ∪ B) = Pr(A) + Pr(B) − Pr(A ∩ B)"]
+    AX --> COND["Condicional: Pr(A | B) = Pr(A ∩ B) / Pr(B)"]
+    COND --> IND["Independência: Pr(A ∩ B) = Pr(A)·Pr(B)"]
+    COND --> LPT["Lei da Probabilidade Total:<br/>Pr(A) = Σ Pr(Bj)·Pr(A | Bj)"]
+```
