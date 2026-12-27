@@ -1,31 +1,85 @@
 # RL Clássico e DP - Pt. 3: Um Exemplo a Ser Modelado
 
-Muito foi dito até aqui a respeito de como os **Markovian Decision Processes** são estruturados conceitualmente. Aproveitamos, também, para apresentar um dos principais algoritmos para processos finitos, utilizado para encontrar a **política ótima** para cada estado.
+Muito foi dito até aqui a respeito de como os **Markov Decision Processes** são estruturados conceitualmente e matemáticamente.
 
-Agora, chegou o momento de começar a visualizar problemas a serem resolvidos como exemplos a serem modelados. Com isso, estruturamos um exemplo de um jogo simples para fins educativos.
+Agora, chegou o momento de começar a visualizar problemas a serem resolvidos como exemplos a serem modelados. Com isso, estruturamos um exemplo de um jogo simples.
 
 
 ## Chegando o mais rápido possível em algum lugar
 
-Imagine **um jogo de tabuleiro simples**, com casas (posições) e um peão que irá se deslocar através delas. Para isso, você deve escolher entre dois dados, um diferente do outro. A quantidade de casas que o peão andará será o número obtido como resultado no lançamento do dado escolhido. **O objetivo do jogo é chegar o mais rápido possível em uma casa específica pré-definida**.
+Imagine **um jogo de tabuleiro simples**, com casas (posições) e um peão, a partir de uma posição inicial, irá se deslocar através delas. Para isso, você deve escolher entre dois dados, um diferente do outro. A quantidade de casas que o peão andará será o número obtido como resultado no lançamento do dado escolhido. **O objetivo do jogo é chegar o mais rápido possível em uma casa específica pré-definida**.
 
 Caso o valor resultante do dado faça com que **o deslocamento do peão seja superior à posição final**, **o peão deve andar "para trás" o número de casas equivalente à diferença**. Então, por exemplo, caso existam seis casas, o peão esteja na posição cinco e, ao selecionar o dado, o resultado seja dois, a localização final do peão será a casa cinco.
 
-(Inserir imagens de um peão, alguns dados e um tabuleiro)
+<img src="assets/jogo_tabuleiro.png" width=600>
 
-Com a descrição acima, é factível já começar a pensar na modelagem por conta própria. **Vamos construir um algoritmo para encontrar a política ótima para cada estado**. Recomendamos que você tente fazer isso antes de ver a nossa resolução proposta.
+> Aqui, as posições de chegada seriam aquelas marcadas com "X".
 
-### Planejando
+Com a descrição acima, é factível já começar a pensar na modelagem por conta própria. Recomendamos que você tente fazer isso antes de ver a nossa resolução proposta.
 
-Precisamos definir o que seria, exatamente, os elementos centrais do nosso **MDP** para o problema apresentado.
+Iremos apresentar, paralelamente, a versão em `Python` e em `C++`. Depois, realizaremos a construção de **wrappers** e compararemos os desempenhos dos algoritmos que estruturarmos.
+
+### Planejando & Programando
+
+Precisamos definir o que seria, exatamente, os elementos centrais do nosso **MDP** para o problema apresentado: $\langle S, A, T, R, \gamma \rangle$.
 
 Vamos começar pensando em um caso mais simples, menos genérico, para alinhar o nosso pensamento. 
 
-Pensemos, por exemplo, em um tabuleiro com **seis posições**. A posição a qual queremos chegar o mais rápido possível é, no caso, a **sexta e última posição**. Os dados os quais podemos escolher são um **D2** e um **D3**, ambos não são viciados.
+Pensemos, por exemplo, em um tabuleiro com **seis posições**. Começando na posição mais à esquerda, o local onde queremos chegar o mais rápido possível é, no caso, a **sexta e última posição**. Os dados os quais podemos escolher são um **D2** e um **D3**, ambos não são viciados.
 
-Agora, que reduzimos o escopo, vamos lá:
+Agora que reduzimos o escopo, vamos lá:
 
-Inicialmente, podemos definir os **estados** como sendo cada uma das casas. Assim, vamos definir uma lista que contenha cada uma delas:
+Pensando em uma eventual reutilização do código e em otimizações futuras, é interessante contruirmos uma classe que represente o nosso **MDP**. Programar uma matriz que represente as transições, outra para representar as recompensas e uma variável para o fator de desconto **gamma** é suficiente, dado que teremos uma descrição implícita dos estados e das ações. 
+
+Para a **versão em C++**, teremos a classe no seguinte formato:
+
+```cpp
+#pragma once
+#include <vector>
+#include <Eigen/Dense>
+
+using Matrix = Eigen::Matrix<double, Eigen::Dynamic, Eigen::Dynamic, Eigen::RowMajor>;
+
+class MDP {
+public:
+    std::vector<Matrix> transitions;  // A matrizes (S, S)
+    std::vector<Matrix> rewards;  // A matrizes (S, S)
+    double gamma;
+};
+```
+
+Perceba que a linha `using Matrix = Eigen::Matrix<double, Eigen::Dynamic, Eigen::Dynamic, Eigen::RowMajor>;` cria um apelido para aquele tipo longo do **Eigen**. Os parâmetros entre `< >` são:
+
+- `double`: o tipo de cada elemento.
+- Eigen::Dynamic (o primeiro): o número de linhas é definido em tempo de execução.
+- Eigen::Dynamic (o segundo): o número de colunas também.
+- Eigen::RowMajor: os elementos são armazenados linha por linha na memória, como no padrão do NumPy. O padrão do Eigen é coluna por coluna.
+
+Repare que, num primeiro momento, poderíamos utilizar uma `struct` no lugar de `class`. Mas, por questão de sanidade, vamos manter daquele jeito.
+
+Além disso, tanto `transitions` quanto `rewards` são **vetores de matrizes**, i.e. são *arrays* onde em cada posição teremos um ponteiro para uma matriz. Cada índice dos nossos *arrays* representa uma ação enumerada. 
+
+No caso de `transitions`, as matrizes dentro de cada posição terão as **probabilidades de transição de um estado de partida para um outro tabuladas**. Ou seja, para cada ação tomada, teremos uma tabela desse tipo.
+
+No caso de `rewards`, as matrizes dentro de cada posição terão as **recompensas obtidas ao transitar de um estado $s$ para um estado $s'$ tomando a ação em questão**.
+
+Segue abaixo a versão em **Python**:
+
+```python
+from dataclasses import dataclass
+import numpy as np
+
+@dataclass
+class MDP:
+    P: np.ndarray         # (A, S, S)
+    R: np.ndarray         # (A, S, S)
+    gamma: float
+
+```
+
+Para o exemplo do jogo de tabuleiro, podemos definir a ação da primeira posição como sendo **"escolher o D2"**, enquanto que a ação da segunda posição seria **"escolher o D3"**. 
+
+Podemos definir os **estados** como sendo cada uma das casas. Assim, vamos definir uma lista que contenha cada uma delas:
 
 ```python
 estados = [0, 1, 2, 3, 4, 5]
