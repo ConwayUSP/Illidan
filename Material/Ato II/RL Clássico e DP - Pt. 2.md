@@ -124,7 +124,9 @@ Assim, dizemos que $`\pi \geq \pi'`$ se, e somente se, $`V^{\pi}(s) \geq V^{\pi'
 
 Sempre teremos pelo menos uma política que assume esse posto de melhor ou igual todas as outras. Essa é a **Política Ótima**. Nós denotamos as políticas ótimas como $\pi^*$.
 
-### Desenvolvimento da Função Valor Ótima
+Elas compartilham a mesma Função Valor, denominada **Função Valor Ótima**, denotada como $V^*$. Temos, também, a **Função Ação-Valor Ótima**, denotada como $Q^*$.
+
+## Desenvolvimento da Função Valor Ótima
 
 Para uma política ótima $\pi^{\ast}$ a partir da etapa $n$ no estado $s$, temos:
 
@@ -181,6 +183,20 @@ A última linha do desenvolvimento anterior permite definir a **política ótima
 
 No horizonte finito, a ação ótima depende tanto do estado atual $s$ quanto da etapa $n$. Calculados os valores $V^{\ast}(s, n)$ retroativamente, a política $\pi^{\ast}(s, n)$ é obtida diretamente.
 
+Temos, também, o desenvolvimento para $Q^*$:
+
+```math
+\begin{aligned}
+Q^*(s, a, n) &= \mathbb{E} \left[ r_n + \max_{a' \in A} Q^*(s_{n+1}, a', n + 1) \;\middle|\; s_n = s, a_n = a \right] \\[1em]
+&= \sum_{s' \in S} T(s, a, s') \Big[ R(s, a, s') + \max_{a' \in A} Q^*(s', a', n + 1) \Big] \\[1em]
+&= R(s, a) + \sum_{s' \in S} T(s, a, s') \max_{a' \in A} Q^*(s', a', n + 1).
+\end{aligned}
+```
+
+<br>
+
+A recursão é calculada retroativamente, partindo de $Q^{\ast}(s, a, N) = 0$.
+
 ## Avaliação de Política: Horizonte Infinito
 
 Podemos fazer o mesmo desenvolvimento acima para quando temos um **horizonte indeterminado ou infinito** com um fator de desconto $\gamma$:
@@ -222,6 +238,16 @@ V^*(s) &= R(s, \pi^*(s)) + \gamma \sum_{s' \in S} T(s, \pi^*(s), s') \, V^*(s') 
 ```
 
 <br>
+
+Temos, também, a versão de $Q^*$:
+
+```math
+\begin{aligned}
+Q^*(s, a) &= \mathbb{E} \left[ r_t + \gamma \max_{a' \in A} Q^*(s_{t+1}, a') \;\middle|\; s_t = s, a_t = a \right] \\[1em]
+&= \sum_{s' \in S} T(s, a, s') \Big[ R(s, a, s') + \gamma \max_{a' \in A} Q^*(s', a') \Big] \\[1em]
+&= R(s, a) + \gamma \sum_{s' \in S} T(s, a, s') \max_{a' \in A} Q^*(s', a').
+\end{aligned}
+```
 
 Para horizontes infinitos ou indeterminados, a função valor ótima $V^{\ast}(s)$ satisfaz um sistema estacionário de equações não lineares.
 
