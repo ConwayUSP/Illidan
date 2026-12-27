@@ -39,8 +39,8 @@ Observe que a política determinística é um caso particular da estocástica. R
 
 Além de ser determinística ou estocástica, uma política também pode ser classificada quanto à dependência do tempo:
 
-- **Política estacionária:** não depende da etapa ou instante de tempo — a decisão é função apenas do estado atual $s$. É o caso usual em **horizontes infinitos ou indeterminados** (ex.: $\pi(s)$ ou $\pi(a \mid s)$).
-- **Política não estacionária:** varia conforme a etapa $n$ (ou o tempo $t$) em que o agente se encontra. É necessária em **horizontes finitos**, pois a melhor ação em um mesmo estado $s$ pode mudar dependendo de quantos passos ainda restam até o fim (ex.: $\pi(s, n)$ ou $\pi_n(a \mid s)$).
+- **Política estacionária:** não depende da etapa ou instante de tempo — a decisão é função apenas do estado atual $s$. É o caso usual em **horizontes infinitos ou indeterminados** (ex.: $`\pi(s)`$ ou $`\pi(a \mid s)`$).
+- **Política não estacionária:** varia conforme a etapa $n$ (ou o tempo $t$) em que o agente se encontra. É necessária em **horizontes finitos**, pois a melhor ação em um mesmo estado $s$ pode mudar dependendo de quantos passos ainda restam até o fim (ex.: $`\pi(s, n)`$ ou $`\pi_n(a \mid s)`$).
 
 <br>
 
@@ -53,9 +53,29 @@ Além de ser determinística ou estocástica, uma política também pode ser cla
 
 <br>
 
+## Do Retorno $G_t$ à Avaliação de uma Política
+
+Agora que já definimos o que é uma política, vamos combinar o que aqui foi elaborado com conceitos da parte anterior para chegarmos na parte de avaliação de política.
+
+Uma política pode ter qualquer objetivo arbitrário. Uma maneira de verificar seus resultados e comparar diferentes estratégias de decisão em um **MDP** é observar a quantidade de recompensa acumulada pelo agente ao seguir cada uma. Geralmente, buscamos maximizar o retorno.
+
+Como o ambiente e a escolha de ações podem ser estocásticos, o retorno acumulado $G_t$ é uma variável aleatória.
+
+Como não podemos maximizar diretamente uma variável aleatória, tomamos o **valor esperado** do retorno $G_t$ condicionado ao estado atual e à política $\pi$:
+
+<br>
+
+```math
+V^\pi(s) = \mathbb{E}_\pi[G_t \mid s_t = s] = \mathbb{E}[G_t \mid s_t = s, \pi].
+```
+
+<br>
+
+Assim, definimos o **valor de um estado $s$** sob uma política $\pi$ como o retorno esperado $G_t$ iniciando em $s$ e seguindo $\pi$ em diante.
+
 ## Avaliação de Política: Horizonte Finito
 
-Considere primeiro o **horizonte finito**, substituindo $G_0 = \sum_{t=0}^{N-1} r_t$ na definição de $V^\pi(s)$:
+Considere primeiro o **horizonte finito**, substituindo $`G_0 = \sum_{t=0}^{N-1} r_t`$ na definição de $V^\pi(s)$:
 
 <br>
 
@@ -66,7 +86,7 @@ V^\pi(s) = \mathbb{E} \left[ \sum_{t=0}^{N-1} r_t \;\middle|\; s_0 = s, \pi \rig
 <br>
 
 - $s_0 = s$ indica o estado inicial no instante $t = 0$.
-- Pela linearidade da esperança, o valor total equivale à soma das recompensas esperadas em cada passo $t \in \{0, \dots, N - 1\}$.
+- Pela linearidade da esperança, o valor total equivale à soma das recompensas esperadas em cada passo $`t \in \{0, \dots, N - 1\}`$.
 
 ## Desenvolvimento da Função Valor Ótima
 
