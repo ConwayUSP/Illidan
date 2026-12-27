@@ -79,14 +79,18 @@ De maneira semelhante, nós definimos o valor de tomar a ação $a$ num estado $
 <br>
 
 ```math
-Q^{\pi}(s, a, n) = \mathbb{E}_{\pi}[G_n \mid s_n = s, a_n = a] = \mathbb{E}_{\pi} \left[ \sum_{t=n}^{N-1} r_t \;\middle|\; s_n = s, a_n = a \right].
+Q^{\pi}(s, a) = \mathbb{E}_{\pi}[G_t \mid s_t = s, a_t = a] = \mathbb{E}[G_t \mid s_t = s, a_t = a, \pi]
 ```
 
 <br>
 
-Chamamos $Q^\pi(s, a)$ de **Função Ação-Valor para a política $\pi$**.
+Chamamos $Q^\pi(s, a)$ de **Função Ação-Valor para a política $\pi$**. 
+
+Você pode acabar questionando qual a utilidade de $Q^\pi(s, a)$, já que ela aparentemente não é muito diferente de $V^\pi(s)$. Vamos elucidar um pouco melhor esse ponto nos próximos capítulos.
 
 ## Avaliação de Política: Horizonte Finito
+
+Então, descrevendo um pouco melhor, como podemos realizar a avaliação de uma política?
 
 Considere primeiro o **horizonte finito**, substituindo $`G_0 = \sum_{t=0}^{N-1} r_t`$ na definição de $V^\pi(s)$:
 
@@ -98,7 +102,18 @@ V^\pi(s) = \mathbb{E} \left[ \sum_{t=0}^{N-1} r_t \;\middle|\; s_0 = s, \pi \rig
 
 <br>
 
+Podemos fazer o mesmo para a **Função Ação-Valor**:
+
+<br>
+
+```math
+Q^{\pi}(s, a) = \mathbb{E} \left[ \sum_{t=0}^{N-1} r_t \;\middle|\; s_0 = s, a_0 = a, \pi \right] = \sum_{t=0}^{N-1} \mathbb{E}[r_t \mid s_0 = s, a_0 = a, \pi].
+```
+
+<br>
+
 - $s_0 = s$ indica o estado inicial no instante $t = 0$.
+- $a_0 = a$ indica a ação tomada naquele estado e naquele instante.
 - Pela linearidade da esperança, o valor total equivale à soma das recompensas esperadas em cada passo $`t \in \{0, \dots, N - 1\}`$.
 
 ### Desenvolvimento da Função Valor Ótima
