@@ -116,6 +116,14 @@ Q^{\pi}(s, a) = \mathbb{E} \left[ \sum_{t=0}^{N-1} r_t \;\middle|\; s_0 = s, a_0
 - $a_0 = a$ indica a ação tomada naquele estado e naquele instante.
 - Pela linearidade da esperança, o valor total equivale à soma das recompensas esperadas em cada passo $`t \in \{0, \dots, N - 1\}`$.
 
+## Políticas Ótimas
+
+Geralmente, quando estamos resolvendo algum problema nesta área, queremos obter uma política que alcança uma grande quantidade de recompensa no decorrer do processo. Com isso em mente, **Barto & Sutton** descrevem que uma política $\pi$ é definida como melhor que ou igual a uma outra política $\pi'$ se o seu retorno esperado é maior que ou igual a $\pi'$ para todos os estados. 
+
+Assim, dizemos que $`\pi \geq \pi'`$ se, e somente se, $`V^{\pi}(s) \geq V^{\pi'}(s)`$ para todo $s \in S$.
+
+Sempre teremos pelo menos uma política que assume esse posto de melhor ou igual todas as outras. Essa é a **Política Ótima**. Nós denotamos as políticas ótimas como $\pi^*$.
+
 ### Desenvolvimento da Função Valor Ótima
 
 Para uma política ótima $\pi^{\ast}$ a partir da etapa $n$ no estado $s$, temos:
