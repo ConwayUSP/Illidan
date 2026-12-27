@@ -71,7 +71,20 @@ V^\pi(s) = \mathbb{E}_\pi[G_t \mid s_t = s] = \mathbb{E}[G_t \mid s_t = s, \pi].
 
 <br>
 
-Assim, definimos o **valor de um estado $s$** sob uma política $\pi$ como o retorno esperado $G_t$ iniciando em $s$ e seguindo $\pi$ em diante.
+Assim, definimos o **valor de um estado $s$** sob uma política $\pi$ como o retorno esperado $G_t$ iniciando em $s$ e seguindo $\pi$ em diante. 
+
+De maneira semelhante, nós definimos o valor de tomar a ação $a$ num estado $s$ sob a política $\pi$, denotado por $Q^\pi(s, a)$, como o retorno esperado iniciando em $s$, tomando a ação $a$ e, posteriormente, seguindo a política $\pi$ em diante.
+
+
+<br>
+
+```math
+Q^{\pi}(s, a, n) = \mathbb{E}_{\pi}[G_n \mid s_n = s, a_n = a] = \mathbb{E}_{\pi} \left[ \sum_{t=n}^{N-1} r_t \;\middle|\; s_n = s, a_n = a \right].
+```
+
+<br>
+
+Chamamos $Q^\pi(s, a)$ de **Função Ação-Valor para a política $\pi$**.
 
 ## Avaliação de Política: Horizonte Finito
 
@@ -88,7 +101,7 @@ V^\pi(s) = \mathbb{E} \left[ \sum_{t=0}^{N-1} r_t \;\middle|\; s_0 = s, \pi \rig
 - $s_0 = s$ indica o estado inicial no instante $t = 0$.
 - Pela linearidade da esperança, o valor total equivale à soma das recompensas esperadas em cada passo $`t \in \{0, \dots, N - 1\}`$.
 
-## Desenvolvimento da Função Valor Ótima
+### Desenvolvimento da Função Valor Ótima
 
 Para uma política ótima $\pi^{\ast}$ a partir da etapa $n$ no estado $s$, temos:
 
