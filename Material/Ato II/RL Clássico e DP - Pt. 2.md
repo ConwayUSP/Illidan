@@ -6,7 +6,7 @@ Tendo a ideia de **MDP** um pouco mais esclarecida na nossa mente, podemos parti
 
 O que seria uma **Política**? Podemos dizer que seria uma estratégia de decisão do nosso agente, de modo que, em certas situações, ele será orientado a tomar certas decisões. Essa orientação pode ser **determinística** ou **estocástica**. Como assim?
 
-Falando de maneira matemática, uma **política determinística** é uma função que mapeia em ações o subconjunto de estados não terminais. Neste caso, essas ações seriam, justamente, aquelas que **sempre** seriam tomadas pelo agente quando ele perceber cada estado que foi mapeado.
+Falando de maneira matemática, uma **política determinística** é uma função que mapeia em ações o subconjunto de estados não terminais (ao falar de políticas, $S$ se refere a esses estados). Neste caso, essas ações seriam, justamente, aquelas que **sempre** seriam tomadas pelo agente quando ele perceber cada estado que foi mapeado.
 
 <br>
 
@@ -92,12 +92,12 @@ Você pode acabar questionando qual a utilidade de $Q^\pi(s, a)$, já que ela ap
 
 Então, descrevendo um pouco melhor, como podemos realizar a avaliação de uma política?
 
-Considere primeiro o **horizonte finito**, substituindo $`G_0 = \sum_{t=0}^{N-1} r_t`$ na definição de $V^\pi(s)$:
+Considere primeiro o **horizonte finito**. A partir de uma etapa $`n \in \{0, \dots, N - 1\}`$, o retorno é $`G_n = \sum_{t=n}^{N-1} r_t`$. Assim:
 
 <br>
 
 ```math
-V^\pi(s) = \mathbb{E} \left[ \sum_{t=0}^{N-1} r_t \;\middle|\; s_0 = s, \pi \right] = \sum_{t=0}^{N-1} \mathbb{E}[r_t \mid s_0 = s, \pi].
+V^{\pi}(s, n) = \mathbb{E} \left[ \sum_{t=n}^{N-1} r_t \;\middle|\; s_n = s, \pi \right] = \sum_{t=n}^{N-1} \mathbb{E}[r_t \mid s_n = s, \pi].
 ```
 
 <br>
@@ -107,26 +107,56 @@ Podemos fazer o mesmo para a **Função Ação-Valor**:
 <br>
 
 ```math
-Q^{\pi}(s, a) = \mathbb{E} \left[ \sum_{t=0}^{N-1} r_t \;\middle|\; s_0 = s, a_0 = a, \pi \right] = \sum_{t=0}^{N-1} \mathbb{E}[r_t \mid s_0 = s, a_0 = a, \pi].
+Q^{\pi}(s, a, n) = \mathbb{E} \left[ \sum_{t=n}^{N-1} r_t \;\middle|\; s_n = s, a_n = a, \pi \right] = \sum_{t=n}^{N-1} \mathbb{E}[r_t \mid s_n = s, a_n = a, \pi].
 ```
 
 <br>
 
-- $s_0 = s$ indica o estado inicial no instante $t = 0$.
-- $a_0 = a$ indica a ação tomada naquele estado e naquele instante.
-- Pela linearidade da esperança, o valor total equivale à soma das recompensas esperadas em cada passo $`t \in \{0, \dots, N - 1\}`$.
+- $s_n = s$ indica o estado na etapa $n$.
+- $a_n = a$ indica a ação tomada naquele estado e naquela etapa.
+- Pela linearidade da esperança, o valor total equivale à soma das recompensas esperadas em cada um dos passos restantes.
+
+Separando a primeira recompensa das demais, obtemos as **equações de Bellman para a política $\pi$**:
+
+<br>
+
+```math
+\begin{aligned}
+V^{\pi}(s, n) &= \sum_{a \in A(s)} \pi_n(a \mid s) \, Q^{\pi}(s, a, n) \\[1em]
+Q^{\pi}(s, a, n) &= \sum_{s' \in S} T(s, a, s') \Big[ R(s, a, s') + V^{\pi}(s', n + 1) \Big]
+\end{aligned}
+```
+
+<br>
+
+Partindo de $V^{\pi}(s, N) = 0$, calculamos os valores de trás para frente.
+
+## Avaliação de Política: Horizonte Infinito
+
+No **horizonte infinito ou indeterminado**, com fator de desconto $\gamma$ e uma política estacionária, as equações de Bellman ficam:
+
+<br>
+
+```math
+\begin{aligned}
+V^{\pi}(s) &= \sum_{a \in A(s)} \pi(a \mid s) \, Q^{\pi}(s, a) \\[1em]
+Q^{\pi}(s, a) &= \sum_{s' \in S} T(s, a, s') \Big[ R(s, a, s') + \gamma V^{\pi}(s') \Big]
+\end{aligned}
+```
+
+<br>
 
 ## Políticas Ótimas
 
-Geralmente, quando estamos resolvendo algum problema nesta área, queremos obter uma política que alcança uma grande quantidade de recompensa no decorrer do processo. Com isso em mente, **Barto & Sutton** descrevem que uma política $\pi$ é definida como melhor que ou igual a uma outra política $\pi'$ se o seu retorno esperado é maior que ou igual a $\pi'$ para todos os estados. 
+Geralmente, quando estamos resolvendo algum problema nesta área, queremos obter uma política que alcança uma grande quantidade de recompensa no decorrer do processo. Com isso em mente, **Sutton & Barto** descrevem que uma política $\pi$ é definida como melhor que ou igual a uma outra política $\pi'$ se o seu retorno esperado é maior que ou igual ao de $\pi'$ para todos os estados. 
 
-Assim, dizemos que $`\pi \geq \pi'`$ se, e somente se, $`V^{\pi}(s) \geq V^{\pi'}(s)`$ para todo $s \in S$.
+Assim, dizemos que $`\pi \geq \pi'`$ se, e somente se, $`V^{\pi}(s) \geq V^{\pi'}(s)`$ para todo $s \in S$. No horizonte finito, a condição é $`V^{\pi}(s, n) \geq V^{\pi'}(s, n)`$ para todo estado $s$ e toda etapa $n$.
 
-Sempre teremos pelo menos uma política que assume esse posto de melhor ou igual todas as outras. Essa é a **Política Ótima**. Nós denotamos as políticas ótimas como $\pi^*$.
+Sempre teremos pelo menos uma política que assume esse posto de melhor que ou igual a todas as outras. Essa é a **Política Ótima**. Nós denotamos as políticas ótimas como $\pi^{\ast}$.
 
-Elas compartilham a mesma Função Valor, denominada **Função Valor Ótima**, denotada como $V^*$. Temos, também, a **Função Ação-Valor Ótima**, denotada como $Q^*$.
+Elas compartilham a mesma Função Valor, denominada **Função Valor Ótima**, denotada como $V^{\ast}$. Temos, também, a **Função Ação-Valor Ótima**, denotada como $Q^{\ast}$.
 
-## Desenvolvimento da Função Valor Ótima
+## Equações de Otimalidade: Horizonte Finito
 
 Para uma política ótima $\pi^{\ast}$ a partir da etapa $n$ no estado $s$, temos:
 
@@ -134,23 +164,23 @@ Para uma política ótima $\pi^{\ast}$ a partir da etapa $n$ no estado $s$, temo
 
 ```math
 \begin{aligned}
-V^*(s, n) &= \mathbb{E} \left[ \sum_{t=n}^{N-1} r_t \;\middle|\; s_n = s, \pi^* \right] \\[1em]
-&= \mathbb{E}[r_n \mid s_n = s, \pi^*] + \mathbb{E} \left[ \sum_{t=n+1}^{N-1} r_t \;\middle|\; s_n = s, \pi^* \right] \\[1em]
-&= \mathbb{E}[r_n \mid s_n = s, \pi^*] + \sum_{s' \in S} T(s, \pi^*(s, n), s') \, \mathbb{E} \left[ \sum_{t=n+1}^{N-1} r_t \;\middle|\; s_{n+1} = s', \pi^* \right]
+V^{\ast}(s, n) &= \mathbb{E} \left[ \sum_{t=n}^{N-1} r_t \;\middle|\; s_n = s, \pi^{\ast} \right] \\[1em]
+&= \mathbb{E}[r_n \mid s_n = s, \pi^{\ast}] + \mathbb{E} \left[ \sum_{t=n+1}^{N-1} r_t \;\middle|\; s_n = s, \pi^{\ast} \right] \\[1em]
+&= \mathbb{E}[r_n \mid s_n = s, \pi^{\ast}] + \sum_{s' \in S} T(s, \pi^{\ast}(s, n), s') \, \mathbb{E} \left[ \sum_{t=n+1}^{N-1} r_t \;\middle|\; s_{n+1} = s', \pi^{\ast} \right]
 \end{aligned}
 ```
 
 <br>
 
-Reconhecendo a definição recursiva de $V^{\ast}(s', n + 1)$ e maximizando sobre as ações $a \in A$:
+Reconhecendo a definição recursiva de $V^{\ast}(s', n + 1)$ e aplicando o **princípio da otimalidade de Bellman** (uma política ótima escolhe a melhor ação agora e segue agindo de forma ótima), podemos maximizar sobre as ações $a \in A$:
 
 <br>
 
 ```math
 \begin{aligned}
-V^*(s, n) &= \mathbb{E}[r_n \mid s_n = s, \pi^*] + \sum_{s' \in S} T(s, \pi^*(s, n), s') \, V^*(s', n + 1) \\[1em]
-&= \sum_{s' \in S} T(s, \pi^*(s, n), s') \Big[ R(s, \pi^*(s, n), s') + V^*(s', n + 1) \Big] \\[1em]
-&= \max_{a \in A} \left\{ \sum_{s' \in S} T(s, a, s') \Big[ R(s, a, s') + V^*(s', n + 1) \Big] \right\}
+V^{\ast}(s, n) &= \mathbb{E}[r_n \mid s_n = s, \pi^{\ast}] + \sum_{s' \in S} T(s, \pi^{\ast}(s, n), s') \, V^{\ast}(s', n + 1) \\[1em]
+&= \sum_{s' \in S} T(s, \pi^{\ast}(s, n), s') \Big[ R(s, \pi^{\ast}(s, n), s') + V^{\ast}(s', n + 1) \Big] \\[1em]
+&= \max_{a \in A} \left\{ \sum_{s' \in S} T(s, a, s') \Big[ R(s, a, s') + V^{\ast}(s', n + 1) \Big] \right\}
 \end{aligned}
 ```
 
@@ -162,8 +192,8 @@ Expandindo o somatório e considerando a recompensa esperada imediata $R(s, a)$:
 
 ```math
 \begin{aligned}
-V^*(s, n) &= \max_{a \in A} \left\{ \sum_{s' \in S} T(s, a, s') \, R(s, a, s') + \sum_{s' \in S} T(s, a, s') \, V^*(s', n + 1) \right\} \\[1em]
-&= \max_{a \in A} \left\{ R(s, a) + \sum_{s' \in S} T(s, a, s') \, V^*(s', n + 1) \right\}
+V^{\ast}(s, n) &= \max_{a \in A} \left\{ \sum_{s' \in S} T(s, a, s') \, R(s, a, s') + \sum_{s' \in S} T(s, a, s') \, V^{\ast}(s', n + 1) \right\} \\[1em]
+&= \max_{a \in A} \left\{ R(s, a) + \sum_{s' \in S} T(s, a, s') \, V^{\ast}(s', n + 1) \right\}
 \end{aligned}
 ```
 
@@ -176,20 +206,22 @@ A última linha do desenvolvimento anterior permite definir a **política ótima
 <br>
 
 ```math
-\pi^*(s, n) = \arg\max_{a \in A} \left\{ R(s, a) + \sum_{s' \in S} T(s, a, s') \, V^*(s', n + 1) \right\}.
+\pi^{\ast}(s, n) = \arg\max_{a \in A} \left\{ R(s, a) + \sum_{s' \in S} T(s, a, s') \, V^{\ast}(s', n + 1) \right\}.
 ```
 
 <br>
 
 No horizonte finito, a ação ótima depende tanto do estado atual $s$ quanto da etapa $n$. Calculados os valores $V^{\ast}(s, n)$ retroativamente, a política $\pi^{\ast}(s, n)$ é obtida diretamente.
 
-Temos, também, o desenvolvimento para $Q^*$:
+Temos, também, o desenvolvimento para $Q^{\ast}$:
+
+<br>
 
 ```math
 \begin{aligned}
-Q^*(s, a, n) &= \mathbb{E} \left[ r_n + \max_{a' \in A} Q^*(s_{n+1}, a', n + 1) \;\middle|\; s_n = s, a_n = a \right] \\[1em]
-&= \sum_{s' \in S} T(s, a, s') \Big[ R(s, a, s') + \max_{a' \in A} Q^*(s', a', n + 1) \Big] \\[1em]
-&= R(s, a) + \sum_{s' \in S} T(s, a, s') \max_{a' \in A} Q^*(s', a', n + 1).
+Q^{\ast}(s, a, n) &= \mathbb{E} \left[ r_n + \max_{a' \in A} Q^{\ast}(s_{n+1}, a', n + 1) \;\middle|\; s_n = s, a_n = a \right] \\[1em]
+&= \sum_{s' \in S} T(s, a, s') \Big[ R(s, a, s') + \max_{a' \in A} Q^{\ast}(s', a', n + 1) \Big] \\[1em]
+&= R(s, a) + \sum_{s' \in S} T(s, a, s') \max_{a' \in A} Q^{\ast}(s', a', n + 1).
 \end{aligned}
 ```
 
@@ -197,17 +229,29 @@ Q^*(s, a, n) &= \mathbb{E} \left[ r_n + \max_{a' \in A} Q^*(s_{n+1}, a', n + 1) 
 
 A recursão é calculada retroativamente, partindo de $Q^{\ast}(s, a, N) = 0$.
 
-## Avaliação de Política: Horizonte Infinito
+As duas funções ótimas se relacionam da seguinte forma:
 
-Podemos fazer o mesmo desenvolvimento acima para quando temos um **horizonte indeterminado ou infinito** com um fator de desconto $\gamma$:
+<br>
+
+```math
+V^{\ast}(s, n) = \max_{a \in A} Q^{\ast}(s, a, n), \qquad \pi^{\ast}(s, n) = \arg\max_{a \in A} Q^{\ast}(s, a, n).
+```
+
+<br>
+
+Aqui fica clara a utilidade de $Q^{\ast}$: com ela, escolhemos a ação ótima diretamente, sem precisar consultar $T$ e $R$ na hora da decisão.
+
+## Equações de Otimalidade: Horizonte Infinito
+
+Podemos fazer o mesmo desenvolvimento das equações de otimalidade para quando temos um **horizonte indeterminado ou infinito** com um fator de desconto $\gamma$:
 
 <br>
 
 ```math
 \begin{aligned}
-V^*(s) &= \mathbb{E} \left[ \sum_{t=0}^{\infty} \gamma^t r_t \;\middle|\; s_0 = s, \pi^* \right] \\[1em]
-&= \mathbb{E}[r_0 \mid s_0 = s, \pi^*] + \mathbb{E} \left[ \sum_{t=1}^{\infty} \gamma^t r_t \;\middle|\; s_0 = s, \pi^* \right] \\[1em]
-&= \mathbb{E}[r_0 \mid s_0 = s, \pi^*] + \sum_{s' \in S} T(s, \pi^*(s), s') \, \mathbb{E} \left[ \sum_{t=1}^{\infty} \gamma^t r_t \;\middle|\; s_1 = s', \pi^* \right]
+V^{\ast}(s) &= \mathbb{E} \left[ \sum_{t=0}^{\infty} \gamma^t r_t \;\middle|\; s_0 = s, \pi^{\ast} \right] \\[1em]
+&= \mathbb{E}[r_0 \mid s_0 = s, \pi^{\ast}] + \mathbb{E} \left[ \sum_{t=1}^{\infty} \gamma^t r_t \;\middle|\; s_0 = s, \pi^{\ast} \right] \\[1em]
+&= \mathbb{E}[r_0 \mid s_0 = s, \pi^{\ast}] + \sum_{s' \in S} T(s, \pi^{\ast}(s), s') \, \mathbb{E} \left[ \sum_{t=1}^{\infty} \gamma^t r_t \;\middle|\; s_1 = s', \pi^{\ast} \right]
 \end{aligned}
 ```
 
@@ -219,8 +263,8 @@ Fatorando $\gamma$, deslocando o índice temporal e reconhecendo $V^{\ast}(s')$:
 
 ```math
 \begin{aligned}
-V^*(s) &= \mathbb{E}[r_0 \mid s_0 = s, \pi^*] + \gamma \sum_{s' \in S} T(s, \pi^*(s), s') \, \mathbb{E} \left[ \sum_{t=0}^{\infty} \gamma^t r_t \;\middle|\; s_0 = s', \pi^* \right] \\[1em]
-&= \mathbb{E}[r_0 \mid s_0 = s, \pi^*] + \gamma \sum_{s' \in S} T(s, \pi^*(s), s') \, V^*(s')
+V^{\ast}(s) &= \mathbb{E}[r_0 \mid s_0 = s, \pi^{\ast}] + \gamma \sum_{s' \in S} T(s, \pi^{\ast}(s), s') \, \mathbb{E} \left[ \sum_{t=0}^{\infty} \gamma^t r_t \;\middle|\; s_0 = s', \pi^{\ast} \right] \\[1em]
+&= \mathbb{E}[r_0 \mid s_0 = s, \pi^{\ast}] + \gamma \sum_{s' \in S} T(s, \pi^{\ast}(s), s') \, V^{\ast}(s')
 \end{aligned}
 ```
 
@@ -232,24 +276,38 @@ Substituindo a recompensa imediata esperada e maximizando sobre as ações $a \i
 
 ```math
 \begin{aligned}
-V^*(s) &= R(s, \pi^*(s)) + \gamma \sum_{s' \in S} T(s, \pi^*(s), s') \, V^*(s') \\[1em]
-&= \max_{a \in A} \left\{ R(s, a) + \gamma \sum_{s' \in S} T(s, a, s') \, V^*(s') \right\}.
+V^{\ast}(s) &= R(s, \pi^{\ast}(s)) + \gamma \sum_{s' \in S} T(s, \pi^{\ast}(s), s') \, V^{\ast}(s') \\[1em]
+&= \max_{a \in A} \left\{ R(s, a) + \gamma \sum_{s' \in S} T(s, a, s') \, V^{\ast}(s') \right\}.
 \end{aligned}
 ```
 
 <br>
 
-Temos, também, a versão de $Q^*$:
+Para horizontes infinitos ou indeterminados, a função valor ótima $V^{\ast}(s)$ satisfaz um sistema estacionário de equações não lineares.
+
+Temos, também, a versão de $Q^{\ast}$:
+
+<br>
 
 ```math
 \begin{aligned}
-Q^*(s, a) &= \mathbb{E} \left[ r_t + \gamma \max_{a' \in A} Q^*(s_{t+1}, a') \;\middle|\; s_t = s, a_t = a \right] \\[1em]
-&= \sum_{s' \in S} T(s, a, s') \Big[ R(s, a, s') + \gamma \max_{a' \in A} Q^*(s', a') \Big] \\[1em]
-&= R(s, a) + \gamma \sum_{s' \in S} T(s, a, s') \max_{a' \in A} Q^*(s', a').
+Q^{\ast}(s, a) &= \mathbb{E} \left[ r_t + \gamma \max_{a' \in A} Q^{\ast}(s_{t+1}, a') \;\middle|\; s_t = s, a_t = a \right] \\[1em]
+&= \sum_{s' \in S} T(s, a, s') \Big[ R(s, a, s') + \gamma \max_{a' \in A} Q^{\ast}(s', a') \Big] \\[1em]
+&= R(s, a) + \gamma \sum_{s' \in S} T(s, a, s') \max_{a' \in A} Q^{\ast}(s', a').
 \end{aligned}
 ```
 
-Para horizontes infinitos ou indeterminados, a função valor ótima $V^{\ast}(s)$ satisfaz um sistema estacionário de equações não lineares.
+<br>
+
+E a relação entre as duas funções:
+
+<br>
+
+```math
+V^{\ast}(s) = \max_{a \in A} Q^{\ast}(s, a), \qquad \pi^{\ast}(s) = \arg\max_{a \in A} Q^{\ast}(s, a).
+```
+
+<br>
 
 ---
 
