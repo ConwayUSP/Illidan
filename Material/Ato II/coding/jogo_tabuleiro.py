@@ -26,7 +26,7 @@ from tkinter import messagebox
 # ----------------------------------------------------------------------
 LINHAS = 5
 COLUNAS = 6
-TOTAL_CASAS = 6      # casas de 0 até TOTAL_CASAS - 1
+TOTAL_CASAS = 16      # casas de 0 até TOTAL_CASAS - 1
 TAMANHO_CASA = 70    # pixels
 MARGEM = 20
 
