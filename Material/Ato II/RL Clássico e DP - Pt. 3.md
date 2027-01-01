@@ -2,8 +2,21 @@
 
 Muito foi dito até aqui a respeito de como os **Markov Decision Processes** são estruturados conceitualmente e matemáticamente.
 
-Agora, chegou o momento de começar a visualizar problemas a serem resolvidos como exemplos a serem modelados. Com isso, estruturamos um exemplo de um jogo simples.
+Finalmente, depois de tanta matemática, poderemos nos concentrar na programação. Então, as coisas poderão ficar um pouco mais com cara de código e desenvolvimento.
 
+Num primeiro momento, é importante que você tente realizar as implementações de maneira autônoma, partindo dos conceitos estabelecidos e pontuados aqui neste capítulo e nos anteriores. **Abra o editor e quebre a cabeça**. Assim, você poderá se aprimorar e acompanhar o ritmo.
+
+Porém, **cuidado para não voar perto demais do sol**. 
+
+<img src="assets/icaro.jpg" width=200>
+
+> A Queda de Ícaro, de Jacob Peter Gowy (1635–1637)
+
+Como assim? 
+
+Dependendo do momento atual de sua formação, você pode querer enxergar as coisas a partir de uma perspectiva mais voltada para construir um sistema utilizando algum paradigma, tipo **orientação a objetos**. Isso é incorreto? Não necessariamente. Mas, muitas vezes, podemos acabar nos empolgando e construindo algo mega complicado e fragmentado que pode acabar atrapalhando nosso entendimento dos conceitos aqui estabelecidos. 
+
+Como estamos trabalhando aqui neste material uma experiência de implementação de IA em jogos/simulações, chegará a hora de construir um sistema. Vou procurar, também, orientar as implementações nesse sentido.
 
 ## Chegando o mais rápido possível em algum lugar
 
