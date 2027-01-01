@@ -19,17 +19,11 @@ Com a descrição acima, é factível já começar a pensar na modelagem por con
 
 Iremos apresentar, paralelamente, a versão em `Python` e em `C++`. Depois, realizaremos a construção de **wrappers** e compararemos os desempenhos dos algoritmos que estruturarmos.
 
-### Planejando & Programando
-
-Precisamos definir o que seria, exatamente, os elementos centrais do nosso **MDP** para o problema apresentado: $\langle S, A, T, R, \gamma \rangle$.
-
-Vamos começar pensando em um caso mais simples, menos genérico, para alinhar o nosso pensamento. 
-
-Pensemos, por exemplo, em um tabuleiro com **seis posições**. Começando na posição mais à esquerda, o local onde queremos chegar o mais rápido possível é, no caso, a **sexta e última posição**. Os dados os quais podemos escolher são um **D2** e um **D3**, ambos não são viciados.
-
-Agora que reduzimos o escopo, vamos lá:
+### A Classe MDP
 
 Pensando em uma eventual reutilização do código e em otimizações futuras, é interessante contruirmos uma classe que represente o nosso **MDP**. Programar uma matriz que represente as transições, outra para representar as recompensas e uma variável para o fator de desconto **gamma** é suficiente, dado que teremos uma descrição implícita dos estados e das ações. 
+
+Além disso, é **computacionalmente mais barato** estruturar o nosso **MDP** de maneira prévia, com as informações armazenadas em uma matriz, especialmente se pensarmos na futura implementação de algoritmos importantes para desenvolver políticas ótimas para o nosso agente.
 
 Para a **versão em C++**, teremos a classe no seguinte formato:
 
@@ -55,15 +49,15 @@ Perceba que a linha `using Matrix = Eigen::Matrix<double, Eigen::Dynamic, Eigen:
 - Eigen::Dynamic (o segundo): o número de colunas também.
 - Eigen::RowMajor: os elementos são armazenados linha por linha na memória, como no padrão do NumPy. O padrão do Eigen é coluna por coluna.
 
-Repare que, num primeiro momento, poderíamos utilizar uma `struct` no lugar de `class`. Mas, por questão de sanidade, vamos manter daquele jeito.
+Repare que, num primeiro momento, poderíamos utilizar uma `struct` no lugar de `class`. Mas, por questão de **sanidade**, vamos manter daquele jeito.
 
 Além disso, tanto `transitions` quanto `rewards` são **vetores de matrizes**, i.e. são *arrays* onde em cada posição teremos um ponteiro para uma matriz. Cada índice dos nossos *arrays* representa uma ação enumerada. 
 
-No caso de `transitions`, as matrizes dentro de cada posição terão as **probabilidades de transição de um estado de partida para um outro tabuladas**. Ou seja, para cada ação tomada, teremos uma tabela desse tipo.
+No caso de `transitions`, as matrizes dentro de cada posição terão as **probabilidades de transição de um estado de partida para um outro tabuladas**. Ou seja, para cada ação tomada, teremos uma tabela desse tipo, onde as linhas representam os estados de partida $s$ e as colunas os estados de chegada $s'$.
 
 No caso de `rewards`, as matrizes dentro de cada posição terão as **recompensas obtidas ao transitar de um estado $s$ para um estado $s'$ tomando a ação em questão**.
 
-Segue abaixo a versão em **Python**:
+Segue abaixo a versão em **Python**, na qual vamos usufruir da biblioteca **numpy**:
 
 ```python
 from dataclasses import dataclass
@@ -71,13 +65,23 @@ import numpy as np
 
 @dataclass
 class MDP:
-    P: np.ndarray         # (A, S, S)
+    T: np.ndarray         # (A, S, S)
     R: np.ndarray         # (A, S, S)
     gamma: float
 
 ```
 
-Para o exemplo do jogo de tabuleiro, podemos definir a ação da primeira posição como sendo **"escolher o D2"**, enquanto que a ação da segunda posição seria **"escolher o D3"**. 
+Lembrando que, em **Python**, para programação científica, é uma boa prática utilizar letras maiúsculas para representar essas matrizes.
+
+### Traduzindo o Problema para Código
+
+Precisamos definir o que seria, exatamente, os elementos centrais do nosso **MDP** ($\langle S, A, T, R, \gamma \rangle$) para o problema apresentado. Como a nossa interface de aplicação sempre será um **script em Python**, não precisamos nos preocupar em fazer uma versão em **C++** para esses elementos.
+
+Vamos começar pensando em um caso mais simples, menos genérico, para alinhar o nosso pensamento. 
+
+Pensemos, por exemplo, em um tabuleiro com **seis posições**. Começando na posição mais à esquerda, o local onde queremos chegar o mais rápido possível é, no caso, a **sexta e última posição**. Os dados os quais podemos escolher são um **D2** e um **D3**, ambos não são viciados.
+
+Agora que reduzimos o escopo, vamos lá:
 
 Podemos definir os **estados** como sendo cada uma das casas. Assim, vamos definir uma lista que contenha cada uma delas:
 
@@ -85,22 +89,22 @@ Podemos definir os **estados** como sendo cada uma das casas. Assim, vamos defin
 estados = [0, 1, 2, 3, 4, 5]
 ```
 
-Cada número representa uma das posições. Definir numericamente costuma ser mais simples de trabalhar na programação!
+Cada número na lista representa uma das posições. Definir numericamente costuma ser mais simples de descrever estados quando vamos para a programação. Então, poderemos utilizar algo parecido com essa prática em **MDPs mais complexos** no futuro.
 
-No nosso problema, quais seriam as ações que poderíamos tomar? Ora, a decisão que será capaz de alterar o estado em que estamos de maneira probabilística é, justamente, **a escolha de um dado para ser lançado**. Podemos definir duas variáveis:
+No nosso problema, quais seriam as ações que poderíamos tomar? Ora, a decisão que será capaz de alterar o estado em que estamos de maneira probabilística é, justamente, **a escolha de um dado, que será lançado**. Podemos definir, assim, duas listas:
 
 ```python
 d2 = [1, 2]
 d3 = [1, 2, 3]
 ```
 
-Essas serão as nossas ações. Podemos, para fins de organização (ou não), enumerá-las da seguinte maneira:
+Onde cada valor em cada lista representa uma das faces do dado em questão.
+
+Essas serão as nossas ações. Podemos, para fins de organização, organizá-las da seguinte maneira:
 
 ```python
-acoes = [0, 1]
+acoes = [d2, d3]
 ```
-
-Aqui, o número **zero** vai dizer respeito ao `d2`, enquanto que o **um** será referente ao `d3`. Não é muito intuitivo, mas vai servir.
 
 É importante, também, definir as recompensas. A nossa lista de recompensas, onde cada índice diz respeito a um estado, será:
 
@@ -108,15 +112,17 @@ Aqui, o número **zero** vai dizer respeito ao `d2`, enquanto que o **um** será
 recompensas_por_estado = [-1, -1, -1, -1, -1, 0]
 ```
 
-No caso, as nossas recompensas são -1 em todas as posições, com exceção da última. Essa decisão visa indicar que estar em qualquer estado, que não seja o último, é igualmente ruim no que tange ao objetivo final. É um pouco estranho à primeira vista, especialmente se você levar em consideração que estar em uma posição mais próxima da sexta é melhor do que o contrário. Mas, nosso objetivo não é apenas se aproximar, e sim chegar ao destino. Logo, o nosso agente só deixará de obter prejuízos quando chegar no seu objetivo.
+No caso, as nossas recompensas são -1 em todas as posições, com exceção da última. Essa decisão visa indicar que estar em qualquer estado, que não seja o último, é igualmente ruim no que tange ao objetivo final. 
+
+É um pouco estranho à primeira vista, especialmente se você levar em consideração que estar em uma posição mais próxima da sexta é melhor do que o contrário. Mas, nosso objetivo não é apenas se aproximar, e sim chegar ao destino. Logo, o nosso agente só deixará de obter prejuízos quando chegar no seu objetivo. O problema que estamos tratando é simples o suficiente para organizarmos desse jeito.
 
 Até então, já definimos três elementos da nossa tupla $\langle \mathcal{S}, \mathcal{A}, T, R \rangle$. Para definir o nosso **MDP** em sua totalidade, precisamos daquilo que define **a dinâmica do problema**: a nossa **função de transição**.
 
-Como se trata de um problema de escopo reduzido, podemos, por enquanto, usufruir de uma **matriz de transições para cada ação**.
+Antes de implementá-la, podemos, por enquanto, construir uma **matriz de transições para cada ação** manualmente. O objetivo aqui é visualizar os valores e, eventualmente, realizar validação quando for possível construir as matrizes de maneira automática.
 
-Lembrando que, aqui, cada linha diz respeito ao **estado inicial**, enquanto que cada coluna diz respeito ao **estado final**.
+Lembrando que cada linha diz respeito ao **estado inicial**, enquanto que cada coluna diz respeito ao **estado final**.
 
-Considerando a **Ação 0**, o nosso **D2**, como ficaria a primeira linha da matriz?
+Considerando a ação **Escolher e lançar o D2**, como ficaria a primeira linha da matriz?
 
 1) Não é possível transitarmos da posição zero para ela mesma, logo, a probabilidade na **linha 0** e na **coluna 0** será **zero**;
 2) No lançamento do dado, a probabilidade de obtermos 1 ou 2 será igual. Assim, poderemos transitar tanto para o **Estado 1** quanto para o **Estado 2** com chances iguais, que será **1/2**;
@@ -130,7 +136,7 @@ transicao_d2 = [
 ]
 ```
 
-Para a segunda, terceira e quarta linha, teremos **basicamente a mesma lógica aplicada acima**. O estado de onde partiremos não poderá ser alcançado a partir de um único lançamento e poderemos alcançar as duas posições seguintes com iguais probabilidades! Assim, nossas linhas ficarão:
+Para a segunda, terceira e quarta linha, teremos **basicamente a mesma lógica aplicada acima**. O estado de onde partiremos não poderá ser alcançado a partir de um único lançamento e poderemos alcançar as duas posições seguintes com iguais probabilidades. Assim, nossas linhas ficarão:
 
 ```python
 transicao_d2 = [
@@ -155,7 +161,13 @@ transicao_d2 = [
 ]
 ```
 
-E se o peão estiver na casa 6? O jogo já terá terminado! Representamos isso ao colocar 1 na casa 6:
+E se o peão estiver na casa 6? O jogo terá terminado. 
+
+É importante lembrarmos, aqui, sobre os horizontes. Qual o horizonte do processo que estamos trabalhando aqui? 
+
+Como o processo continua a menos que alcancemos a posição final, temos um **horizonte indeterminado**. Nesse cenário, é importante estabelecer **estados absorventes**. Aqui, teremos apenas um.
+
+Representamos isso ao colocar 1 na casa 6:
 
 ```python
 transicao_d2 = [
@@ -167,6 +179,8 @@ transicao_d2 = [
     [0,   0,     0,     0,     0,     1],
 ]
 ```
+
+> Perceba que todas as linhas da matriz somam 1. Esse ponto é um padrão para todas as matrizes de transição e é importante para verificação de erros quando estivermos modelando qualquer problema.
 
 Então, já temos em mãos **a matriz de transição para a ação 0**!
 
@@ -183,20 +197,4 @@ transicao_d3 = [
 ]
 ```
 
-Temos, enfim, a definição do nosso **MDP**. Podemos utilizar, então, o `Value Iteration` para encontrar a política ótima em cada estado.
-
-Podemos definir a nossa lista `trans_func_per_action` apenas como sendo uma lista com cada uma das matrizes:
-
-```python
-trans_func_per_action = [transicao_d2, transicao_d3]
-```
-
-Como construímos a versão de `value_iteration` pensando na utilização das matrizes de transição, isso será suficiente para obtermos uma lista com a política ótima para cada estado. Vamos chamar a função:
-
-(Colocar chamada de função, atribuições e print)
-
-Assim, teremos como resultado final:
-
-```sh
-[1, 1, 1, 0, 0, 1]
-```
+Temos, enfim, a definição do nosso **MDP** para a versão reduzida que formulamos.
