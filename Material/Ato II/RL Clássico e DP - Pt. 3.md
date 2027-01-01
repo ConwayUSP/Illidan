@@ -70,6 +70,33 @@ No caso de `transitions`, as matrizes dentro de cada posição terão as **proba
 
 No caso de `rewards`, as matrizes dentro de cada posição terão as **recompensas obtidas ao transitar de um estado $s$ para um estado $s'$ tomando a ação em questão**.
 
+Como a vida no desenvolvimento em **C++** não é tão simples e ainda fizemos questão de dificultar ainda mais ao futuramente implementar wrappers, precisamos fazer um **construtor** para a nossa classe. Ele ficaria mais ou menos assim:
+
+```cpp
+MDP(const double* P_data, const double* R_data,
+    Eigen::Index A, Eigen::Index S, double gamma)
+    : gamma(gamma)
+{
+    P.reserve(A);
+    R.reserve(A);
+    for (Eigen::Index a = 0; a < A; ++a) {
+        P.emplace_back(Eigen::Map<const Matrix>(P_data + a * S * S, S, S));
+        R.emplace_back(Eigen::Map<const Matrix>(R_data + a * S * S, S, S));
+    }
+}
+```
+
+- `MDP(...)`: é o **construtor**, executado quando um objeto `MDP` é criado.
+- `const double* P_data, const double* R_data`: ponteiros para o primeiro elemento das probabilidades e das recompensas. O `const` garante que os dados não serão alterados por eles.
+- `Eigen::Index A, Eigen::Index S`: número de ações e de estados. `Eigen::Index` é o tipo inteiro que o Eigen usa para tamanhos e índices.
+- `double gamma`: o fator de desconto.
+- `: gamma(gamma)`: **lista de inicialização**. O `gamma` de fora dos parênteses é o membro da classe, e o de dentro é o parâmetro.
+- `P.reserve(A)` e `R.reserve(A)`: reservam espaço para `A` matrizes, evitando realocações. Os vetores continuam vazios.
+- `for (Eigen::Index a = 0; a < A; ++a)`: percorre as ações, uma por vez.
+- `P_data + a * S * S`: avança até o início do bloco da ação `a`, já que cada bloco tem `S * S` elementos.
+- `Eigen::Map<const Matrix>(..., S, S)`: interpreta esse bloco como uma matriz `S × S`, sem copiar nada.
+- `emplace_back(...)`: adiciona ao fim do vetor uma nova `Matrix` construída a partir do `Map`. É aqui que a **cópia** acontece.
+
 Segue abaixo a versão em **Python**, na qual vamos usufruir da biblioteca **numpy**:
 
 ```python
@@ -83,6 +110,8 @@ class MDP:
     gamma: float
 
 ```
+
+Muito simples, né? O `@dataclass` gera o `__init__` automaticamente, então `MDP(P, R, gamma)` já funciona, sem copiar os arrays.
 
 Lembrando que, em **Python**, para programação científica, é uma boa prática utilizar letras maiúsculas para representar essas matrizes.
 
